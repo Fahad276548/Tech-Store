@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        TechStore Admin
+        {% endblock %}
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body {
+            margin: 0;
+            background: #f5f5f5;
+            color: #111;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-navbar {
+            background: #111;
+            padding: 15px 25px;
+        }
+
+        .admin-brand {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .admin-brand:hover {
+            color: white;
+        }
+
+        .admin-nav-link {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 14px;
+        }
+
+        .admin-nav-link:hover {
+            color: #ddd;
+        }
+
+        .admin-content {
+            min-height: calc(100vh - 70px);
+            padding: 30px 0;
+        }
+
+        .admin-card {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .btn-admin {
+            background: #111;
+            color: white;
+            border: none;
+        }
+
+        .btn-admin:hover {
+            background: #333;
+            color: white;
+        }
+
+        .admin-role-badge {
+            color: white;
+            font-size: 11px;
+            border: 1px solid #555;
+            padding: 5px 9px;
+            border-radius: 20px;
+            margin-right: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="admin-navbar">
+
+    <div class="container-fluid
+                d-flex
+                justify-content-between
+                align-items-center">
+
+        <a
+            href="{{ url_for('admin.admin_dashboard') }}"
+            class="admin-brand"
+        >
+            TECHSTORE ADMIN
+        </a>
+
+
+        <div class="d-flex align-items-center flex-wrap gap-2">
+
+
+            <a
+                href="{{ url_for('admin.admin_dashboard') }}"
+                class="admin-nav-link"
+            >
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+            </a>
+
+
+            {% if session.get("role") == "super_admin"
+                  or session.get("admin_permissions", {}).get("products") %}
+
+            <a
+                href="{{ url_for('product.add_product') }}"
+                class="admin-nav-link"
+            >
+                <i class="bi bi-plus-circle"></i>
+                Products
+            </a>
+
+            {% endif %}
+
+
+            {% if session.get("role") == "super_admin"
+                  or session.get("admin_permissions", {}).get("categories") %}
+
+            <a
+                href="{{ url_for('category.create_categories') }}"
+                class="admin-nav-link"
+            >
+                <i class="bi bi-grid"></i>
+                Categories
+            </a>
+
+            {% endif %}
+
+
+            {% if session.get("role") == "super_admin"
+                  or session.get("admin_permissions", {}).get("orders") %}
+
+            <a
+                href="{{ url_for('admin.admin_dashboard') }}"
+                class="admin-nav-link"
+            >
+                <i class="bi bi-bag-check"></i>
+                Orders
+            </a>
+
+            {% endif %}
+
+
+            {% if session.get("role") == "super_admin"
+                  or session.get("admin_permissions", {}).get("customers") %}
+
+            <a
+                href="{{ url_for('admin.admin_dashboard') }}"
+                class="admin-nav-link"
+            >
+                <i class="bi bi-people"></i>
+                Customers
+            </a>
+
+            {% endif %}
+
+
+            {% if session.get("role") == "super_admin"
+                  or session.get("admin_permissions", {}).get("banners") %}
+
+            <a
+                href="{{ url_for('admin.hero_banners') }}"
+                class="admin-nav-link"
+            >
+                <i class="bi bi-images"></i>
+                Banners
+            </a>
+
+            {% endif %}
+
+
+            {% if session.get("role") == "super_admin" %}
+
+            <a
+                href="#"
+                class="admin-nav-link"
+            >
+                <i class="bi bi-shield-lock"></i>
+                Admins
+            </a>
+
+            {% endif %}
+
+
+            {% if session.get("role") == "super_admin" %}
+
+            <span class="admin-role-badge">
+                SUPER ADMIN
+            </span>
+
+            {% else %}
+
+            <span class="admin-role-badge">
+                ADMIN
+            </span>
+
+            {% endif %}
+
+
+            <a
+                href="{{ url_for('home') }}"
+                class="admin-nav-link"
+            >
+                <i class="bi bi-shop"></i>
+                View Store
+            </a>
+
+
+            <a
+                href="{{ url_for('admin.admin_logout') }}"
+                class="btn btn-danger btn-sm"
+            >
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="admin-content">
+
+    <div class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</main>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+{% block scripts %}
+
+{% endblock %}
+
+
+</body>
+
+</html>

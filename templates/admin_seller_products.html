@@ -1,0 +1,621 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Seller Products{% endblock %}
+
+{% block content %}
+
+<style>
+
+.seller-products-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.seller-products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.seller-products-title h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #292929;
+}
+
+.seller-products-title p {
+    margin: 6px 0 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.seller-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.seller-back-btn:hover {
+    background: #f5f3fb;
+    color: #625791;
+    text-decoration: none;
+}
+
+.seller-info-card {
+    width: 100%;
+    background: #f5f3fb;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+
+.seller-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.seller-info-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #292929;
+}
+
+.seller-info-shop {
+    font-size: 13px;
+    color: #666;
+    margin-top: 3px;
+}
+
+.seller-product-count {
+    background: #625791;
+    color: #fff;
+    border-radius: 20px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.seller-products-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.seller-products-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.seller-products-table thead {
+    background: #f7f7f9;
+}
+
+.seller-products-table th {
+    padding: 15px 14px;
+    text-align: left;
+    color: #555;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.seller-products-table td {
+    padding: 14px;
+    color: #444;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.seller-products-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.seller-products-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.seller-products-table tbody tr:hover {
+    background: #faf9fd;
+}
+
+.seller-product-image {
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #f5f3fb;
+    border: 1px solid #eee;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.seller-no-image {
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+    background: #f3f3f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 25px;
+}
+
+.seller-product-name {
+    min-width: 170px;
+    max-width: 240px;
+    font-weight: 700;
+    color: #292929;
+}
+
+.seller-product-description {
+    max-width: 260px;
+    color: #777;
+    line-height: 19px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.seller-category-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #555;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.seller-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #292929;
+    white-space: nowrap;
+}
+
+.seller-stock {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #eeeafd;
+    color: #625791;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.seller-stock-out {
+    background: #fde8e8;
+    color: #dc3545;
+}
+
+.seller-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.seller-edit-btn,
+.seller-delete-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.seller-edit-btn {
+    background: #eeeafd;
+    color: #625791;
+}
+
+.seller-edit-btn:hover {
+    background: #625791;
+    color: #fff;
+    text-decoration: none;
+}
+
+.seller-delete-btn {
+    background: #fde8e8;
+    color: #dc3545;
+}
+
+.seller-delete-btn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+.seller-empty-state {
+    text-align: center;
+    padding: 70px 20px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+}
+
+.seller-empty-state i {
+    font-size: 50px;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.seller-empty-state h4 {
+    margin: 0 0 7px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.seller-empty-state p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+
+    .seller-products-page {
+        padding: 15px 10px;
+    }
+
+    .seller-products-title h2 {
+        font-size: 22px;
+    }
+
+    .seller-products-header {
+        align-items: flex-start;
+    }
+
+    .seller-back-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .seller-info-card {
+        padding: 15px;
+    }
+
+    .seller-info-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .seller-product-count {
+        align-self: flex-start;
+    }
+
+    .seller-products-table-wrapper {
+        border-radius: 10px;
+    }
+
+    .seller-products-table {
+        min-width: 850px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .seller-products-page {
+        padding: 12px 8px;
+    }
+
+    .seller-products-title h2 {
+        font-size: 20px;
+    }
+
+    .seller-products-title p {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+<div class="seller-products-page">
+
+<div class="seller-products-header">
+
+    <div class="seller-products-title">
+
+        <h2>
+            Seller Products
+        </h2>
+
+        <p>
+            Manage products added by this seller
+        </p>
+
+    </div>
+
+    <a
+        href="{{ url_for('admin.manage_sellers') }}"
+        class="seller-back-btn"
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back to Sellers
+    </a>
+
+</div>
+
+
+<div class="seller-info-card">
+
+    <div class="seller-info-row">
+
+        <div>
+
+            <div class="seller-info-name">
+                {{ seller.user.name }}
+            </div>
+
+            <div class="seller-info-shop">
+                {{ seller.shop_name }}
+            </div>
+
+        </div>
+
+        <div class="seller-product-count">
+            {{ products|length }} Products
+        </div>
+
+    </div>
+
+</div>
+
+
+{% if products %}
+
+<div class="seller-products-table-wrapper">
+
+    <table class="seller-products-table">
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Image
+                </th>
+
+                <th>
+                    Product
+                </th>
+
+                <th>
+                    Description
+                </th>
+
+                <th>
+                    Category
+                </th>
+
+                <th>
+                    Price
+                </th>
+
+                <th>
+                    Stock
+                </th>
+
+                <th>
+                    Actions
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for product in products %}
+
+            <tr>
+
+                <td>
+
+                    {% if product.images and product.images|length > 0 %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + product.images[0].image) }}"
+                        class="seller-product-image"
+                        alt="{{ product.name }}"
+                    >
+
+                    {% elif product.image %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + product.image) }}"
+                        class="seller-product-image"
+                        alt="{{ product.name }}"
+                    >
+
+                    {% else %}
+
+                    <div class="seller-no-image">
+
+                        <i class="bi bi-image"></i>
+
+                    </div>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    <div class="seller-product-name">
+                        {{ product.name }}
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <div class="seller-product-description">
+
+                        {% if product.description %}
+
+                            {{ product.description }}
+
+                        {% else %}
+
+                            No description available.
+
+                        {% endif %}
+
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    {% if product.category %}
+
+                    <span class="seller-category-badge">
+                        {{ product.category.name }}
+                    </span>
+
+                    {% else %}
+
+                    <span class="text-muted">
+                        No Category
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    <span class="seller-price">
+                        Rs. {{ "%.2f"|format(product.price) }}
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    {% if product.stock > 0 %}
+
+                    <span class="seller-stock">
+                        {{ product.stock }}
+                    </span>
+
+                    {% else %}
+
+                    <span class="seller-stock seller-stock-out">
+                        Out of stock
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    <div class="seller-actions">
+
+                        <a
+                            href="{{ url_for('admin.edit_seller_product', product_id=product.id) }}"
+                            class="seller-edit-btn"
+                            title="Edit Product"
+                        >
+                            <i class="bi bi-pencil"></i>
+                        </a>
+
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('admin.delete_seller_product', product_id=product.id) }}"
+                            onsubmit="return confirm('Are you sure you want to delete this product?');"
+                            style="margin: 0;"
+                        >
+
+                            <button
+                                type="submit"
+                                class="seller-delete-btn"
+                                title="Delete Product"
+                            >
+                                <i class="bi bi-trash"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="seller-empty-state">
+
+    <i class="bi bi-box-seam"></i>
+
+    <h4>
+        No Products Found
+    </h4>
+
+    <p>
+        This seller has not added any products yet.
+    </p>
+
+</div>
+
+{% endif %}
+</div>
+
+{% endblock %}

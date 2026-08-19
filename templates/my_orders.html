@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Orders</title>
+
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            background: #f5f6f8;
+
+            color: #111111;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+        }
+
+
+        /* =====================================================
+           MAIN PAGE
+        ===================================================== */
+
+        .orders-page {
+
+            min-height: 100vh;
+
+            padding: 45px 20px 60px;
+
+        }
+
+
+        .orders-container {
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .orders-header {
+
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 28px 30px;
+
+            margin-bottom: 24px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+        .header-left h1 {
+
+            margin: 0 0 6px;
+
+            font-size: 28px;
+
+            font-weight: 700;
+
+            letter-spacing: -0.5px;
+
+        }
+
+
+        .header-left p {
+
+            margin: 0;
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================================
+           MY CART BUTTON
+        ===================================================== */
+
+        .cart-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            background: #111111;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            padding: 11px 18px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.2s ease;
+
+            white-space: nowrap;
+
+        }
+
+
+        .cart-button:hover {
+
+            background: #2b2b2b;
+
+            color: #ffffff;
+
+            transform: translateY(-1px);
+
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ===================================================== */
+
+        .orders-summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+
+            margin-bottom: 24px;
+
+        }
+
+
+        .summary-card {
+
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+        }
+
+
+        .summary-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 10px;
+
+            background: #f1f1f1;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 19px;
+
+            margin-bottom: 13px;
+
+        }
+
+
+        .summary-number {
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .summary-label {
+
+            color: #6b7280;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
+           ORDERS CARD
+        ===================================================== */
+
+        .orders-card {
+
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+        }
+
+
+        .orders-card-header {
+
+            padding: 22px 25px;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+        .orders-card-header h5 {
+
+            margin: 0;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+        }
+
+
+        .orders-count {
+
+            color: #6b7280;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .table-wrapper {
+
+            width: 100%;
+
+            overflow-x: auto;
+
+        }
+
+
+        .orders-table {
+
+            width: 100%;
+
+            min-width: 750px;
+
+            border-collapse: collapse;
+
+        }
+
+
+        .orders-table thead th {
+
+            background: #fafafa;
+
+            color: #6b7280;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+
+            padding: 15px 20px;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            white-space: nowrap;
+
+        }
+
+
+        .orders-table tbody td {
+
+            padding: 18px 20px;
+
+            border-bottom: 1px solid #eeeeee;
+
+            font-size: 14px;
+
+            vertical-align: middle;
+
+        }
+
+
+        .orders-table tbody tr:last-child td {
+
+            border-bottom: none;
+
+        }
+
+
+        .orders-table tbody tr {
+
+            transition: background 0.15s ease;
+
+        }
+
+
+        .orders-table tbody tr:hover {
+
+            background: #fafafa;
+
+        }
+
+
+        /* =====================================================
+           ORDER NUMBER
+        ===================================================== */
+
+        .order-number {
+
+            font-weight: 700;
+
+            color: #111111;
+
+        }
+
+
+        .order-id {
+
+            display: block;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+
+            margin-top: 3px;
+
+        }
+
+
+        /* =====================================================
+           PRICE
+        ===================================================== */
+
+        .order-price {
+
+            font-weight: 700;
+
+            color: #111111;
+
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+        }
+
+
+        .status-dot {
+
+            width: 6px;
+
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: currentColor;
+
+        }
+
+
+        .status-pending {
+
+            background: #fff3cd;
+
+            color: #856404;
+
+        }
+
+
+        .status-confirmed {
+
+            background: #cff4fc;
+
+            color: #055160;
+
+        }
+
+
+        .status-shipped {
+
+            background: #dbeafe;
+
+            color: #1d4ed8;
+
+        }
+
+
+        .status-delivered {
+
+            background: #d1e7dd;
+
+            color: #146c43;
+
+        }
+
+
+        .status-cancelled {
+
+            background: #f8d7da;
+
+            color: #b02a37;
+
+        }
+
+
+        .status-default {
+
+            background: #eeeeee;
+
+            color: #555555;
+
+        }
+
+
+        /* =====================================================
+           DELIVERY DATE
+        ===================================================== */
+
+        .delivery-date {
+
+            color: #374151;
+
+            font-weight: 500;
+
+        }
+
+
+        /* =====================================================
+           TRACK ORDER BUTTON
+        ===================================================== */
+
+        .track-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 6px;
+
+            padding: 8px 13px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            color: #111111;
+
+            background: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: 0.2s ease;
+
+            white-space: nowrap;
+
+        }
+
+
+        .track-button:hover {
+
+            background: #111111;
+
+            border-color: #111111;
+
+            color: #ffffff;
+
+        }
+
+
+        /* =====================================================
+           EMPTY ORDERS
+        ===================================================== */
+
+        .empty-orders {
+
+            padding: 70px 25px;
+
+            text-align: center;
+
+        }
+
+
+        .empty-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: #f3f4f6;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 28px;
+
+            color: #6b7280;
+
+        }
+
+
+        .empty-orders h4 {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .empty-orders p {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .empty-cart-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 10px 18px;
+
+            border-radius: 9px;
+
+            background: #111111;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        .empty-cart-button:hover {
+
+            background: #2b2b2b;
+
+            color: #ffffff;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 768px) {
+
+            .orders-page {
+
+                padding: 25px 12px 40px;
+
+            }
+
+
+            .orders-header {
+
+                padding: 22px;
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+
+            .header-left h1 {
+
+                font-size: 24px;
+
+            }
+
+
+            .cart-button {
+
+                width: 100%;
+
+            }
+
+
+            .orders-summary {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .summary-card {
+
+                padding: 17px;
+
+            }
+
+
+            .orders-card-header {
+
+                padding: 18px;
+
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .orders-page {
+
+                padding-left: 8px;
+
+                padding-right: 8px;
+
+            }
+
+
+            .orders-header {
+
+                border-radius: 12px;
+
+            }
+
+
+            .orders-card {
+
+                border-radius: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="orders-page">
+
+
+    <div class="orders-container">
+
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <div class="orders-header">
+
+
+            <div class="header-left">
+
+                <h1>
+                    My Orders
+                </h1>
+
+                <p>
+                    View and track all your recent orders.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 MY CART
+            ================================================== -->
+
+            <a
+                href="{{ url_for('customer.cart') }}"
+                class="cart-button"
+            >
+
+                <i class="bi bi-cart3"></i>
+
+                My Cart
+
+            </a>
+
+
+        </div>
+
+
+
+        {% if orders %}
+
+
+            <!-- =================================================
+                 ORDER SUMMARY
+            ================================================== -->
+
+            <div class="orders-summary">
+
+
+                <!-- TOTAL ORDERS -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="bi bi-bag-check"></i>
+
+                    </div>
+
+
+                    <div class="summary-number">
+
+                        {{ orders|length }}
+
+                    </div>
+
+
+                    <div class="summary-label">
+
+                        Total Orders
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SHIPPED -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="bi bi-truck"></i>
+
+                    </div>
+
+
+                    <div class="summary-number">
+
+                        {{ orders|selectattr(
+                            "status",
+                            "equalto",
+                            "Shipped"
+                        )|list|length }}
+
+                    </div>
+
+
+                    <div class="summary-label">
+
+                        Shipped Orders
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DELIVERED -->
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="bi bi-check-circle"></i>
+
+                    </div>
+
+
+                    <div class="summary-number">
+
+                        {{ orders|selectattr(
+                            "status",
+                            "equalto",
+                            "Delivered"
+                        )|list|length }}
+
+                    </div>
+
+
+                    <div class="summary-label">
+
+                        Delivered Orders
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ORDER HISTORY
+            ================================================== -->
+
+            <div class="orders-card">
+
+
+                <div class="orders-card-header">
+
+                    <h5>
+                        Order History
+                    </h5>
+
+
+                    <span class="orders-count">
+
+                        {{ orders|length }}
+
+                        order{% if orders|length != 1 %}s{% endif %}
+
+                    </span>
+
+                </div>
+
+
+
+                <div class="table-wrapper">
+
+
+                    <table class="orders-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Order
+                                </th>
+
+                                <th>
+                                    Total
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Delivery Date
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+
+                        <tbody>
+
+
+                            {% for order in orders %}
+
+
+                            <tr>
+
+
+                                <!-- ORDER NUMBER -->
+
+                                <td>
+
+                                    <span class="order-number">
+
+                                        #{{ order.order_number }}
+
+                                    </span>
+
+
+                                    <span class="order-id">
+
+                                        Order ID:
+                                        {{ order.id }}
+
+                                    </span>
+
+                                </td>
+
+
+
+                                <!-- TOTAL -->
+
+                                <td>
+
+                                    <span class="order-price">
+
+                                        Rs.
+                                        {{ "%.2f"|format(
+                                            order.total_amount
+                                        ) }}
+
+                                    </span>
+
+                                </td>
+
+
+
+                                <!-- STATUS -->
+
+                                <td>
+
+
+                                    {% if order.status == "Pending" %}
+
+                                        <span
+                                            class="status-badge status-pending"
+                                        >
+
+                                            <span
+                                                class="status-dot"
+                                            ></span>
+
+                                            Pending
+
+                                        </span>
+
+
+                                    {% elif order.status == "Confirmed" %}
+
+                                        <span
+                                            class="status-badge status-confirmed"
+                                        >
+
+                                            <span
+                                                class="status-dot"
+                                            ></span>
+
+                                            Confirmed
+
+                                        </span>
+
+
+                                    {% elif order.status == "Shipped" %}
+
+                                        <span
+                                            class="status-badge status-shipped"
+                                        >
+
+                                            <span
+                                                class="status-dot"
+                                            ></span>
+
+                                            Shipped
+
+                                        </span>
+
+
+                                    {% elif order.status == "Delivered" %}
+
+                                        <span
+                                            class="status-badge status-delivered"
+                                        >
+
+                                            <span
+                                                class="status-dot"
+                                            ></span>
+
+                                            Delivered
+
+                                        </span>
+
+
+                                    {% elif order.status == "Cancelled" %}
+
+                                        <span
+                                            class="status-badge status-cancelled"
+                                        >
+
+                                            <span
+                                                class="status-dot"
+                                            ></span>
+
+                                            Cancelled
+
+                                        </span>
+
+
+                                    {% else %}
+
+                                        <span
+                                            class="status-badge status-default"
+                                        >
+
+                                            <span
+                                                class="status-dot"
+                                            ></span>
+
+                                            {{ order.status }}
+
+                                        </span>
+
+                                    {% endif %}
+
+
+                                </td>
+
+
+                                <td>
+
+                                    <span
+                                        class="delivery-date"
+                                    >
+
+                                        {% if order.delivery_date %}
+
+                                            {{
+                                                order.delivery_date.strftime(
+                                                    "%d %b %Y"
+                                                )
+                                            }}
+
+                                        {% else %}
+
+                                            -
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <a
+                                        href="{{ url_for(
+                                            'order.track_order',
+                                            order_id=order.id
+                                        ) }}"
+                                        class="track-button"
+                                    >
+
+                                        <i
+                                            class="bi bi-geo-alt"
+                                        ></i>
+
+                                        Track Order
+
+                                    </a>
+
+                                </td>
+
+
+                            </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+
+        {% else %}
+
+
+            <div class="orders-card">
+
+
+                <div class="empty-orders">
+
+
+                    <div class="empty-icon">
+
+                        <i class="bi bi-bag-x"></i>
+
+                    </div>
+
+
+                    <h4>
+
+                        No Orders Yet
+
+                    </h4>
+
+
+                    <p>
+
+                        You haven't placed any orders yet.
+                        Start shopping and your orders
+                        will appear here.
+
+                    </p>
+
+
+                    <!-- GO TO CART -->
+
+                    <a
+                        href="{{ url_for('customer.cart') }}"
+                        class="empty-cart-button"
+                    >
+
+                        <i class="bi bi-cart3"></i>
+
+                        Go to My Cart
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

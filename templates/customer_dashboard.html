@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}
+Customer Dashboard
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.customer-products .product-card {
+    width: 100%;
+}
+
+.customer-products .product-image {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background: #f7f7f7;
+}
+
+.customer-products .product-card .card-body {
+    padding: 14px 4px;
+}
+
+.customer-products .product-card .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-cart-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.dashboard-cart-badge {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: #d0202a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+</style>
+
+
+<div class="container-fluid px-3 px-md-4 px-lg-5 mt-5 mb-5">
+
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            Welcome,
+            {{ user_name }}
+        </h1>
+
+        <p class="text-muted">
+            Explore our latest products.
+        </p>
+
+    </div>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            Our Products
+        </h2>
+
+
+        <a
+            href="{{ url_for('customer.cart') }}"
+            class="btn btn-dark position-relative"
+        >
+
+            My Cart
+
+
+            {% set cart_count = namespace(total=0) %}
+
+            {% for item in session.get('cart', []) %}
+
+                {% set cart_count.total =
+                    cart_count.total + item['quantity'] %}
+
+            {% endfor %}
+
+
+            {% if cart_count.total > 0 %}
+
+                <span
+                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                >
+                    {{ cart_count.total }}
+                </span>
+
+            {% endif %}
+
+        </a>
+
+    </div>
+
+
+    {% if products %}
+
+
+        <div class="row g-4 customer-products">
+
+            {% for product in products %}
+
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+
+                    {% include "components/product_card.html" %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% include "components/pagination.html" %}
+
+
+    {% else %}
+
+        <div class="text-center mt-5">
+
+            <h3>
+                No products available.
+            </h3>
+
+        </div>
+
+    {% endif %}
+
+
+</div>
+
+{% endblock %}

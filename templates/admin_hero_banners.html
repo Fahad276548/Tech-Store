@@ -1,0 +1,269 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Hero Banners
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Hero Banners
+            </h2>
+
+            <p class="text-muted mb-0">
+                Manage homepage slider banners
+            </p>
+        </div>
+
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            {% if session.get("is_super_admin") or (permissions and permissions.banners) %}
+
+            <a
+                href="{{ url_for('admin.add_hero_banner') }}"
+                class="btn btn-dark"
+            >
+                <i class="bi bi-plus-lg"></i>
+                Add Banner
+            </a>
+
+            {% endif %}
+
+
+            <a
+                href="{{ url_for('admin.admin_dashboard') }}"
+                class="btn btn-secondary"
+            >
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-4">
+                Existing Banners
+            </h5>
+
+
+            {% if banners %}
+
+            <div class="row g-4">
+
+                {% for banner in banners %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 border">
+
+                        {% if banner.image %}
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='images/' + banner.image
+                            ) }}"
+                            class="card-img-top"
+                            style="
+                                height:220px;
+                                object-fit:cover;
+                            "
+                            alt="{{ banner.title }}"
+                        >
+
+                        {% else %}
+
+                        <div
+                            class="d-flex align-items-center justify-content-center bg-light"
+                            style="height:220px;"
+                        >
+
+                            <span class="text-muted">
+                                No Image
+                            </span>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        <div class="card-body">
+
+                            <h5 class="fw-bold">
+                                {{ banner.title }}
+                            </h5>
+
+
+                            {% if banner.subtitle %}
+
+                            <p class="text-muted mb-2">
+                                {{ banner.subtitle }}
+                            </p>
+
+                            {% endif %}
+
+
+                            {% if banner.button_text %}
+
+                            <p class="mb-2">
+
+                                <strong>
+                                    Button:
+                                </strong>
+
+                                {{ banner.button_text }}
+
+                            </p>
+
+                            {% endif %}
+
+
+                            {% if banner.button_link %}
+
+                            <p class="mb-3">
+
+                                <strong>
+                                    Link:
+                                </strong>
+
+                                <span class="text-muted">
+                                    {{ banner.button_link }}
+                                </span>
+
+                            </p>
+
+                            {% endif %}
+
+
+                            {% if banner.is_active %}
+
+                            <span class="badge bg-success mb-3">
+                                Active
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-secondary mb-3">
+                                Inactive
+                            </span>
+
+                            {% endif %}
+
+
+                            {% if session.get("is_super_admin") or (permissions and permissions.banners) %}
+
+                            <div class="d-flex gap-2">
+
+                                <a
+                                    href="{{ url_for(
+                                        'admin.edit_hero_banner',
+                                        banner_id=banner.id
+                                    ) }}"
+                                    class="btn btn-primary btn-sm"
+                                >
+
+                                    <i class="bi bi-pencil"></i>
+                                    Edit
+
+                                </a>
+
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'admin.delete_hero_banner',
+                                        banner_id=banner.id
+                                    ) }}"
+                                    onsubmit="return confirm(
+                                        'Are you sure you want to delete this banner?'
+                                    );"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-danger btn-sm"
+                                    >
+
+                                        <i class="bi bi-trash"></i>
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="alert alert-light border small mb-0">
+                                You do not have permission to manage this banner.
+                            </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <i
+                    class="bi bi-images fs-1 text-muted"
+                ></i>
+
+                <h5 class="mt-3">
+                    No banners available
+                </h5>
+
+                <p class="text-muted">
+                    No hero banners have been added yet.
+                </p>
+
+
+                {% if session.get("is_super_admin") or (permissions and permissions.banners) %}
+
+                <a
+                    href="{{ url_for('admin.add_hero_banner') }}"
+                    class="btn btn-dark mt-2"
+                >
+
+                    <i class="bi bi-plus-lg"></i>
+
+                    Add Your First Banner
+
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

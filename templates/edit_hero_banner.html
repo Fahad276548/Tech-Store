@@ -1,0 +1,616 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Edit Hero Banner
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .edit-banner-page {
+        padding: 35px 0 60px;
+    }
+
+    .page-header {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .page-header h2 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .edit-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .edit-card-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid #eeeeee;
+        background: #fafafa;
+    }
+
+    .edit-card-header h5 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .edit-card-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 8px;
+        padding: 11px 13px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #111;
+        box-shadow: 0 0 0 0.15rem rgba(0, 0, 0, 0.08);
+    }
+
+    .current-image-box {
+        background: #f7f7f7;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 12px;
+    }
+
+    .current-banner-image {
+        width: 100%;
+        max-width: 800px;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+    }
+
+    .no-image {
+        height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eeeeee;
+        border-radius: 8px;
+        color: #777;
+    }
+
+    .new-image-preview-box {
+        display: none;
+        margin-top: 15px;
+        background: #f7f7f7;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 12px;
+    }
+
+    .new-image-preview {
+        width: 100%;
+        max-width: 800px;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+    }
+
+    .status-box {
+        background: #f8f8f8;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 18px;
+    }
+
+    .status-box .form-check-input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    .status-box .form-check-label {
+        margin-left: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .button-area {
+        border-top: 1px solid #eeeeee;
+        margin-top: 30px;
+        padding-top: 25px;
+    }
+
+    .btn {
+        border-radius: 7px;
+    }
+
+    @media (max-width: 768px) {
+
+        .edit-banner-page {
+            padding: 20px 0 40px;
+        }
+
+        .edit-card-body {
+            padding: 20px;
+        }
+
+        .current-banner-image,
+        .new-image-preview,
+        .no-image {
+            height: 200px;
+        }
+
+    }
+
+</style>
+
+
+<div class="edit-banner-page">
+
+    <div class="container">
+
+        <!-- ========================================= -->
+        <!-- PAGE HEADER -->
+        <!-- ========================================= -->
+
+        <div class="page-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <h2>
+                        Edit Hero Banner
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Update your homepage hero banner
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('admin.hero_banners') }}"
+                    class="btn btn-secondary"
+                >
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Back to Banners
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- EDIT CARD -->
+        <!-- ========================================= -->
+
+        <div class="edit-card">
+
+
+            <div class="edit-card-header">
+
+                <h5>
+
+                    <i class="bi bi-pencil-square me-2"></i>
+
+                    Banner Information
+
+                </h5>
+
+            </div>
+
+
+            <div class="edit-card-body">
+
+
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+
+                    <!-- ================================= -->
+                    <!-- TITLE -->
+                    <!-- ================================= -->
+
+                    <div class="mb-4">
+
+                        <label
+                            for="title"
+                            class="form-label"
+                        >
+                            Banner Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            class="form-control"
+                            value="{{ banner.title }}"
+                            maxlength="150"
+                            placeholder="Example: New Season Collection"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- ================================= -->
+                    <!-- SUBTITLE -->
+                    <!-- ================================= -->
+
+                    <div class="mb-4">
+
+                        <label
+                            for="subtitle"
+                            class="form-label"
+                        >
+                            Banner Subtitle
+                        </label>
+
+                        <textarea
+                            id="subtitle"
+                            name="subtitle"
+                            class="form-control"
+                            rows="4"
+                            maxlength="255"
+                            placeholder="Enter banner subtitle"
+                        >{{ banner.subtitle or "" }}</textarea>
+
+                        <small class="text-muted">
+                            Optional
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================= -->
+                    <!-- BUTTON TEXT -->
+                    <!-- ================================= -->
+
+                    <div class="mb-4">
+
+                        <label
+                            for="button_text"
+                            class="form-label"
+                        >
+                            Button Text
+                        </label>
+
+                        <input
+                            type="text"
+                            id="button_text"
+                            name="button_text"
+                            class="form-control"
+                            value="{{ banner.button_text or '' }}"
+                            maxlength="100"
+                            placeholder="Example: Shop Now"
+                        >
+
+                        <small class="text-muted">
+                            Optional
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================= -->
+                    <!-- BUTTON LINK -->
+                    <!-- ================================= -->
+
+                    <div class="mb-4">
+
+                        <label
+                            for="button_link"
+                            class="form-label"
+                        >
+                            Button Link
+                        </label>
+
+                        <input
+                            type="text"
+                            id="button_link"
+                            name="button_link"
+                            class="form-control"
+                            value="{{ banner.button_link or '' }}"
+                            maxlength="255"
+                            placeholder="Example: /customer/dashboard"
+                        >
+
+                        <small class="text-muted">
+                            Example: /customer/dashboard
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================= -->
+                    <!-- CURRENT IMAGE -->
+                    <!-- ================================= -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Current Banner Image
+                        </label>
+
+
+                        <div class="current-image-box">
+
+                            {% if banner.image %}
+
+                                <img
+                                    src="{{ url_for(
+                                        'static',
+                                        filename='images/' + banner.image
+                                    ) }}"
+                                    alt="{{ banner.title }}"
+                                    class="current-banner-image"
+                                >
+
+                            {% else %}
+
+                                <div class="no-image">
+
+                                    <div class="text-center">
+
+                                        <i class="bi bi-image fs-1"></i>
+
+                                        <div class="mt-2">
+                                            No Image Available
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================= -->
+                    <!-- NEW IMAGE -->
+                    <!-- ================================= -->
+
+                    <div class="mb-4">
+
+                        <label
+                            for="image"
+                            class="form-label"
+                        >
+                            Replace Banner Image
+                        </label>
+
+
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            class="form-control"
+                            accept="image/*"
+                        >
+
+
+                        <small class="text-muted">
+
+                            Leave this empty if you want to keep
+                            the current image.
+
+                        </small>
+
+
+                        <!-- NEW IMAGE PREVIEW -->
+
+                        <div
+                            id="newImagePreviewBox"
+                            class="new-image-preview-box"
+                        >
+
+                            <div class="fw-semibold mb-2">
+
+                                New Image Preview
+
+                            </div>
+
+
+                            <img
+                                id="newImagePreview"
+                                src=""
+                                alt="New Banner Preview"
+                                class="new-image-preview"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================= -->
+                    <!-- ACTIVE STATUS -->
+                    <!-- ================================= -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Banner Status
+                        </label>
+
+
+                        <div class="status-box">
+
+                            <div class="form-check">
+
+                                <input
+                                    type="checkbox"
+                                    name="is_active"
+                                    id="is_active"
+                                    class="form-check-input"
+                                    {% if banner.is_active %}
+                                        checked
+                                    {% endif %}
+                                >
+
+
+                                <label
+                                    for="is_active"
+                                    class="form-check-label"
+                                >
+
+                                    Active Banner
+
+                                </label>
+
+                            </div>
+
+
+                            <small class="text-muted d-block mt-2">
+
+                                Active banners can be displayed
+                                on the homepage slider.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================= -->
+                    <!-- BUTTONS -->
+                    <!-- ================================= -->
+
+                    <div class="button-area">
+
+                        <div class="d-flex gap-2 flex-wrap">
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-dark px-4"
+                            >
+
+                                <i class="bi bi-check-lg me-1"></i>
+
+                                Save Changes
+
+                            </button>
+
+
+                            <a
+                                href="{{ url_for('admin.hero_banners') }}"
+                                class="btn btn-outline-secondary px-4"
+                            >
+
+                                <i class="bi bi-x-lg me-1"></i>
+
+                                Cancel
+
+                            </a>
+
+
+                        </div>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const imageInput = document.getElementById("image");
+
+    const previewBox =
+        document.getElementById("newImagePreviewBox");
+
+    const previewImage =
+        document.getElementById("newImagePreview");
+
+
+    imageInput.addEventListener(
+        "change",
+        function () {
+
+            const file = this.files[0];
+
+
+            if (!file) {
+
+                previewBox.style.display = "none";
+
+                previewImage.src = "";
+
+                return;
+
+            }
+
+
+            if (!file.type.startsWith("image/")) {
+
+                previewBox.style.display = "none";
+
+                previewImage.src = "";
+
+                alert("Please select a valid image file.");
+
+                this.value = "";
+
+                return;
+
+            }
+
+
+            const reader = new FileReader();
+
+
+            reader.onload = function (event) {
+
+                previewImage.src =
+                    event.target.result;
+
+                previewBox.style.display =
+                    "block";
+
+            };
+
+
+            reader.readAsDataURL(file);
+
+        }
+    );
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,881 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Order Details - {{ order.order_number }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.order-page {
+    background: #f5f6f8;
+    min-height: 100vh;
+    padding: 35px 0 60px;
+}
+
+.order-header,
+.order-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.order-header h1 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.info-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+.info-value {
+    font-size: 14px;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.order-info-box {
+    background: #f8f8f8;
+    border-radius: 10px;
+    padding: 16px;
+    height: 100%;
+}
+
+.order-items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-items-table th {
+    background: #f7f7f7;
+    padding: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.order-items-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.order-items-table tr:last-child td {
+    border-bottom: none;
+}
+
+.product-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    background: #f5f5f5;
+    border-radius: 8px;
+    border: 1px solid #eeeeee;
+}
+
+.no-product-image {
+    width: 60px;
+    height: 60px;
+    background: #f5f5f5;
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #999;
+    font-size: 22px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-confirmed {
+    background: #cff4fc;
+    color: #055160;
+}
+
+.status-shipped {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.status-delivered {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-cancelled {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.total-box {
+    background: #111111;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.total-amount {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.product-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.product-category {
+    font-size: 12px;
+    color: #777;
+}
+
+.empty-items {
+    text-align: center;
+    padding: 50px 20px;
+    color: #777;
+}
+
+@media (max-width: 768px) {
+
+    .order-page {
+        padding: 20px 0 40px;
+    }
+
+    .order-header,
+    .order-card {
+        padding: 18px;
+    }
+
+    .order-header h1 {
+        font-size: 21px;
+    }
+
+    .order-items-table {
+        min-width: 700px;
+    }
+
+}
+
+</style>
+
+
+<div class="order-page">
+
+    <div class="container">
+
+
+        <!-- ========================================= -->
+        <!-- ORDER HEADER -->
+        <!-- ========================================= -->
+
+        <div class="order-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <a
+                        href="{{ url_for('admin.admin_dashboard') }}"
+                        class="text-decoration-none text-muted"
+                    >
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Back to Dashboard
+
+                    </a>
+
+
+                    <h1 class="mt-2 mb-2">
+
+                        Order #
+
+                        {% if order.order_number %}
+
+                            {{ order.order_number }}
+
+                        {% else %}
+
+                            {{ order.id }}
+
+                        {% endif %}
+
+                    </h1>
+
+
+                    <p class="text-muted mb-0">
+
+                        {% if order.created_at %}
+
+                            {{ order.created_at.strftime("%d %b %Y %I:%M %p") }}
+
+                        {% else %}
+
+                            Date unavailable
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+                <!-- ORDER STATUS -->
+
+                <div>
+
+                    {% if order.status == "Pending" %}
+
+                        <span class="status-badge status-pending">
+
+                            <i class="bi bi-hourglass-split"></i>
+
+                            Pending
+
+                        </span>
+
+                    {% elif order.status == "Confirmed" %}
+
+                        <span class="status-badge status-confirmed">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            Confirmed
+
+                        </span>
+
+                    {% elif order.status == "Shipped" %}
+
+                        <span class="status-badge status-shipped">
+
+                            <i class="bi bi-truck"></i>
+
+                            Shipped
+
+                        </span>
+
+                    {% elif order.status == "Delivered" %}
+
+                        <span class="status-badge status-delivered">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Delivered
+
+                        </span>
+
+                    {% elif order.status == "Cancelled" %}
+
+                        <span class="status-badge status-cancelled">
+
+                            <i class="bi bi-x-circle"></i>
+
+                            Cancelled
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge status-cancelled">
+
+                            {{ order.status or "Unknown" }}
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- MAIN CONTENT -->
+        <!-- ========================================= -->
+
+        <div class="row g-4">
+
+
+            <!-- ========================================= -->
+            <!-- LEFT SIDE -->
+            <!-- ========================================= -->
+
+            <div class="col-lg-8">
+
+
+                <!-- ========================================= -->
+                <!-- CUSTOMER INFORMATION -->
+                <!-- ========================================= -->
+
+                <div class="order-card">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-person"></i>
+
+                        Customer Information
+
+                    </h5>
+
+
+                    <div class="row g-3">
+
+
+                        <!-- NAME -->
+
+                        <div class="col-md-6">
+
+                            <div class="order-info-box">
+
+                                <div class="info-title">
+                                    Name
+                                </div>
+
+                                <div class="info-value">
+
+                                    {% if order.customer %}
+
+                                        {{ order.customer.name }}
+
+                                    {% else %}
+
+                                        Customer unavailable
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="col-md-6">
+
+                            <div class="order-info-box">
+
+                                <div class="info-title">
+                                    Email
+                                </div>
+
+                                <div class="info-value">
+
+                                    {% if order.customer %}
+
+                                        {{ order.customer.email }}
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="col-md-6">
+
+                            <div class="order-info-box">
+
+                                <div class="info-title">
+                                    Phone
+                                </div>
+
+                                <div class="info-value">
+
+                                    {{ order.phone or "-" }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CITY -->
+
+                        <div class="col-md-6">
+
+                            <div class="order-info-box">
+
+                                <div class="info-title">
+                                    City
+                                </div>
+
+                                <div class="info-value">
+
+                                    {{ order.city or "-" }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ADDRESS -->
+
+                        <div class="col-12">
+
+                            <div class="order-info-box">
+
+                                <div class="info-title">
+                                    Address
+                                </div>
+
+                                <div class="info-value">
+
+                                    {{ order.address or "-" }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================================= -->
+                <!-- PRODUCTS -->
+                <!-- ========================================= -->
+
+                <div class="order-card">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-box-seam"></i>
+
+                        Products
+
+                    </h5>
+
+
+                    {% if order.items %}
+
+                        <div class="table-responsive">
+
+                            <table class="order-items-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Product
+                                        </th>
+
+                                        <th>
+                                            Price
+                                        </th>
+
+                                        <th>
+                                            Qty
+                                        </th>
+
+                                        <th>
+                                            Total
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+
+                                    {% for item in order.items %}
+
+                                        <tr>
+
+
+                                            <!-- PRODUCT -->
+
+                                            <td>
+
+                                                {% if item.product %}
+
+                                                    <div class="d-flex align-items-center">
+
+
+                                                        <!-- ================================= -->
+                                                        <!-- SAFE PRODUCT IMAGE -->
+                                                        <!-- ================================= -->
+
+                                                        {% if item.product.image %}
+
+                                                            <img
+                                                                src="{{ url_for(
+                                                                    'static',
+                                                                    filename='images/' ~ item.product.image
+                                                                ) }}"
+                                                                class="product-thumb"
+                                                                alt="{{ item.product.name }}"
+                                                            >
+
+                                                        {% else %}
+
+                                                            <div class="no-product-image">
+
+                                                                <i class="bi bi-image"></i>
+
+                                                            </div>
+
+                                                        {% endif %}
+
+
+                                                        <!-- PRODUCT NAME -->
+
+                                                        <div class="ms-3">
+
+                                                            <div class="product-name">
+
+                                                                {{ item.product.name }}
+
+                                                            </div>
+
+
+                                                            <!-- CATEGORY -->
+
+                                                            <div class="product-category">
+
+                                                                {% if item.product.category %}
+
+                                                                    {{ item.product.category.name }}
+
+                                                                {% else %}
+
+                                                                    Category unavailable
+
+                                                                {% endif %}
+
+                                                            </div>
+
+                                                        </div>
+
+
+                                                    </div>
+
+                                                {% else %}
+
+                                                    <div class="text-muted">
+
+                                                        Product unavailable
+
+                                                    </div>
+
+                                                {% endif %}
+
+                                            </td>
+
+
+                                            <!-- PRICE -->
+
+                                            <td>
+
+                                                Rs.
+
+                                                {{ "%.2f"|format(item.price or 0) }}
+
+                                            </td>
+
+
+                                            <!-- QUANTITY -->
+
+                                            <td>
+
+                                                {{ item.quantity or 0 }}
+
+                                            </td>
+
+
+                                            <!-- TOTAL -->
+
+                                            <td>
+
+                                                <strong>
+
+                                                    Rs.
+
+                                                    {{
+                                                        "%.2f"|format(
+                                                            (item.price or 0)
+                                                            *
+                                                            (item.quantity or 0)
+                                                        )
+                                                    }}
+
+                                                </strong>
+
+                                            </td>
+
+
+                                        </tr>
+
+                                    {% endfor %}
+
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    {% else %}
+
+
+                        <!-- EMPTY ITEMS -->
+
+                        <div class="empty-items">
+
+                            <i class="bi bi-box-seam fs-1"></i>
+
+                            <h5 class="mt-3">
+
+                                No Products Found
+
+                            </h5>
+
+                            <p class="mb-0">
+
+                                This order does not contain any products.
+
+                            </p>
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- RIGHT SIDE -->
+            <!-- ========================================= -->
+
+            <div class="col-lg-4">
+
+
+                <!-- ========================================= -->
+                <!-- ORDER SUMMARY -->
+                <!-- ========================================= -->
+
+                <div class="order-card">
+
+                    <h5 class="fw-bold mb-3">
+
+                        <i class="bi bi-receipt"></i>
+
+                        Order Summary
+
+                    </h5>
+
+
+                    <!-- PAYMENT -->
+
+                    <div class="mb-3">
+
+                        <div class="info-title">
+                            Payment Method
+                        </div>
+
+                        <div class="info-value">
+
+                            {{ order.payment_method or "-" }}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DELIVERY DATE -->
+
+                    <div class="mb-3">
+
+                        <div class="info-title">
+                            Delivery Date
+                        </div>
+
+                        <div class="info-value">
+
+                            {% if order.delivery_date %}
+
+                                {{ order.delivery_date.strftime("%d %b %Y") }}
+
+                            {% else %}
+
+                                Not assigned
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORDER DATE -->
+
+                    <div class="mb-3">
+
+                        <div class="info-title">
+                            Order Date
+                        </div>
+
+                        <div class="info-value">
+
+                            {% if order.created_at %}
+
+                                {{ order.created_at.strftime("%d %b %Y") }}
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOTAL -->
+
+                    <div class="total-box">
+
+                        <div>
+                            Total Amount
+                        </div>
+
+                        <div class="total-amount">
+
+                            Rs.
+
+                            {{ "%.2f"|format(order.total_amount or 0) }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================================= -->
+                <!-- UPDATE STATUS -->
+                <!-- ========================================= -->
+
+                <div class="order-card">
+
+                    <h5 class="fw-bold mb-3">
+
+                        <i class="bi bi-arrow-repeat"></i>
+
+                        Update Status
+
+                    </h5>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'admin.update_order_status',
+                            order_id=order.id
+                        ) }}"
+                    >
+
+
+                        <select
+                            name="status"
+                            class="form-select mb-3"
+                        >
+
+                            {% for s in [
+                                "Pending",
+                                "Confirmed",
+                                "Shipped",
+                                "Delivered",
+                                "Cancelled"
+                            ] %}
+
+                                <option
+                                    value="{{ s }}"
+                                    {% if order.status == s %}
+                                        selected
+                                    {% endif %}
+                                >
+
+                                    {{ s }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+
+                        <button
+                            class="btn btn-dark w-100"
+                            type="submit"
+                        >
+
+                            <i class="bi bi-check2"></i>
+
+                            Update Status
+
+                        </button>
+
+
+                    </form>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

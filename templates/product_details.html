@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ product.name }} - TechStore
+    </title>
+
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        body {
+
+            background: #ffffff;
+
+            color: #111111;
+
+            font-family:
+                'Segoe UI',
+                Arial,
+                sans-serif;
+        }
+
+
+        .product-details {
+
+            min-height: 100vh;
+
+            padding: 60px 0;
+        }
+
+
+        /* ================================================= */
+        /* PRODUCT IMAGE */
+        /* ================================================= */
+
+        .product-detail-image {
+
+            width: 100%;
+
+            height: 500px;
+
+            object-fit: contain;
+
+            background: #f7f7f7;
+        }
+
+
+        .no-image {
+
+            width: 100%;
+
+            height: 500px;
+
+            background: #f7f7f7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #777;
+        }
+
+
+        /* ================================================= */
+        /* THUMBNAILS */
+        /* ================================================= */
+
+        .thumbnail-image {
+
+            width: 80px;
+
+            height: 80px;
+
+            object-fit: contain;
+
+            background: #f7f7f7;
+
+            cursor: pointer;
+
+            border: 2px solid transparent;
+
+            padding: 3px;
+        }
+
+
+        .thumbnail-image:hover {
+
+            border-color: #111111;
+        }
+
+
+        /* ================================================= */
+        /* PRODUCT INFO */
+        /* ================================================= */
+
+        .product-name {
+
+            font-size: 36px;
+
+            font-weight: 700;
+        }
+
+
+        .product-price {
+
+            color: #d0202a;
+
+            font-size: 28px;
+
+            font-weight: 700;
+        }
+
+
+        .product-description {
+
+            color: #666;
+
+            line-height: 1.8;
+        }
+
+
+        .stock {
+
+            font-weight: 600;
+        }
+
+
+        .btn-custom {
+
+            border-radius: 0;
+
+            padding: 12px 25px;
+
+            font-weight: 600;
+        }
+
+
+        .back-btn {
+
+            margin-bottom: 30px;
+        }
+
+
+        .carousel-control-prev,
+        .carousel-control-next {
+
+            width: 10%;
+        }
+
+
+        /* ================================================= */
+        /* RATING */
+        /* ================================================= */
+
+        .rating-stars {
+
+            display: flex;
+
+            flex-direction: row-reverse;
+
+            justify-content: flex-end;
+
+            gap: 3px;
+        }
+
+
+        .rating-stars input {
+
+            display: none;
+        }
+
+
+        .rating-stars label {
+
+            font-size: 32px;
+
+            color: #ccc;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label {
+
+            color: #ffc107;
+        }
+
+
+        .rating-stars input:checked ~ label {
+
+            color: #ffc107;
+        }
+
+
+        .average-stars {
+
+            color: #ffc107;
+
+            font-size: 22px;
+
+            letter-spacing: 2px;
+        }
+
+
+        /* ================================================= */
+        /* REVIEW SECTION */
+        /* ================================================= */
+
+        .review-section {
+
+            margin-top: 80px;
+
+            padding-top: 40px;
+
+            border-top: 1px solid #ddd;
+        }
+
+
+        .review-card {
+
+            border: 1px solid #e5e5e5;
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+
+            background: #fff;
+        }
+
+
+        .review-user {
+
+            font-weight: 700;
+
+            font-size: 16px;
+        }
+
+
+        .review-date {
+
+            color: #888;
+
+            font-size: 13px;
+        }
+
+
+        .review-rating {
+
+            color: #ffc107;
+
+            font-size: 18px;
+        }
+
+
+        .review-comment {
+
+            margin-top: 10px;
+
+            color: #444;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================================================= */
+        /* REPLY */
+        /* ================================================= */
+
+        .reply-box {
+
+            margin-top: 15px;
+
+            margin-left: 40px;
+
+            padding: 15px;
+
+            background: #f8f8f8;
+
+            border-left: 3px solid #111;
+        }
+
+
+        .reply-user {
+
+            font-weight: 700;
+
+            font-size: 14px;
+        }
+
+
+        .reply-text {
+
+            color: #555;
+
+            margin-top: 5px;
+
+            margin-bottom: 0;
+        }
+
+
+        .reply-form {
+
+            margin-top: 15px;
+
+            margin-left: 40px;
+        }
+
+
+        /* ================================================= */
+        /* MOBILE */
+        /* ================================================= */
+
+        @media (max-width: 768px) {
+
+            .product-name {
+
+                font-size: 28px;
+            }
+
+
+            .product-detail-image {
+
+                height: 350px;
+            }
+
+
+            .no-image {
+
+                height: 350px;
+            }
+
+
+            .reply-box,
+            .reply-form {
+
+                margin-left: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container product-details">
+
+
+    <!-- ================================================= -->
+    <!-- BACK BUTTON -->
+    <!-- ================================================= -->
+
+    <a
+        href="{{ url_for('home') }}"
+        class="btn btn-outline-dark btn-custom back-btn"
+    >
+
+        ← Back To Shop
+
+    </a>
+
+
+    <div class="row g-5">
+
+
+        <!-- ================================================= -->
+        <!-- PRODUCT IMAGES -->
+        <!-- ================================================= -->
+
+        <div class="col-md-6">
+
+
+            {% if product.images %}
+
+
+            <div
+                id="productImageSlider"
+                class="carousel slide"
+            >
+
+
+                <!-- MAIN IMAGES -->
+
+                <div class="carousel-inner">
+
+
+                    {% for image in product.images %}
+
+
+                    <div
+                        class="
+                            carousel-item
+                            {% if loop.first %}active{% endif %}
+                        "
+                    >
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='images/' + image.image
+                            ) }}"
+                            class="product-detail-image"
+                            alt="{{ product.name }}"
+                        >
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+                <!-- PREVIOUS -->
+
+                {% if product.images|length > 1 %}
+
+
+                <button
+                    class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#productImageSlider"
+                    data-bs-slide="prev"
+                >
+
+                    <span
+                        class="carousel-control-prev-icon"
+                        style="background-color:#111;"
+                    ></span>
+
+                </button>
+
+
+                <!-- NEXT -->
+
+                <button
+                    class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#productImageSlider"
+                    data-bs-slide="next"
+                >
+
+                    <span
+                        class="carousel-control-next-icon"
+                        style="background-color:#111;"
+                    ></span>
+
+                </button>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- THUMBNAILS -->
+            <!-- ================================================= -->
+
+            {% if product.images|length > 1 %}
+
+
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+
+
+                {% for image in product.images %}
+
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/' + image.image
+                    ) }}"
+                    class="thumbnail-image"
+                    data-bs-target="#productImageSlider"
+                    data-bs-slide-to="{{ loop.index0 }}"
+                    alt="{{ product.name }}"
+                >
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+            {% endif %}
+
+
+            {% elif product.image %}
+
+
+            <!-- ================================================= -->
+            <!-- FALLBACK OLD PRODUCT IMAGE -->
+            <!-- ================================================= -->
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/' + product.image
+                ) }}"
+                class="product-detail-image"
+                alt="{{ product.name }}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+
+            <div
+                class="no-image"
+                style="display:none;"
+            >
+
+                Image unavailable
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="no-image">
+
+                No Image Available
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- PRODUCT INFORMATION -->
+        <!-- ================================================= -->
+
+        <div class="col-md-6">
+
+
+            {% if product.category %}
+
+            <small class="text-uppercase text-muted">
+
+                {{ product.category.name }}
+
+            </small>
+
+            {% endif %}
+
+
+            <h1 class="product-name mt-2">
+
+                {{ product.name }}
+
+            </h1>
+
+
+            <h2 class="product-price mt-3">
+
+                Rs. {{ product.price }}
+
+            </h2>
+
+
+            <!-- ================================================= -->
+            <!-- AVERAGE RATING -->
+            <!-- ================================================= -->
+
+            <div class="mt-3">
+
+                {% if total_ratings > 0 %}
+
+                <span class="average-stars">
+
+                    {% for i in range(1, 6) %}
+
+                        {% if i <= average_rating|round(0, 'floor') %}
+
+                            ★
+
+                        {% else %}
+
+                            ☆
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </span>
+
+
+                <span class="ms-2 text-muted">
+
+                    {{ average_rating }}/5
+
+                    ({{ total_ratings }} ratings)
+
+                </span>
+
+                {% else %}
+
+                <span class="text-muted">
+
+                    No ratings yet
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- ================================================= -->
+            <!-- DESCRIPTION -->
+            <!-- ================================================= -->
+
+            <h5 class="fw-bold">
+
+                Product Description
+
+            </h5>
+
+
+            <p class="product-description">
+
+                {{ product.description }}
+
+            </p>
+
+
+            <!-- ================================================= -->
+            <!-- STOCK -->
+            <!-- ================================================= -->
+
+            <p class="stock">
+
+                Available Stock:
+
+                <span class="text-muted">
+
+                    {{ product.stock }}
+
+                </span>
+
+            </p>
+
+
+            <!-- ================================================= -->
+            <!-- ADD TO CART -->
+            <!-- ================================================= -->
+
+            {% if product.stock > 0 %}
+
+
+                {% if session.get("role") == "customer" %}
+
+
+                <form
+                    action="{{ url_for(
+                        'customer.add_to_cart',
+                        product_id=product.id
+                    ) }}"
+                    method="POST"
+                >
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark btn-custom"
+                    >
+
+                        Add To Cart
+
+                    </button>
+
+                </form>
+
+
+                {% else %}
+
+
+                <a
+                    href="{{ url_for('auth.login') }}"
+                    class="btn btn-dark btn-custom"
+                >
+
+                    Login To Add To Cart
+
+                </a>
+
+
+                {% endif %}
+
+
+            {% else %}
+
+
+            <button
+                class="btn btn-secondary btn-custom"
+                disabled
+            >
+
+                Out Of Stock
+
+            </button>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- REVIEWS / COMMENTS -->
+    <!-- ================================================= -->
+
+    <div class="review-section">
+
+
+        <div class="row">
+
+
+            <!-- ================================================= -->
+            <!-- LEFT SIDE -->
+            <!-- ================================================= -->
+
+            <div class="col-lg-8">
+
+
+                <h3 class="fw-bold mb-4">
+
+                    Customer Reviews & Comments
+
+                </h3>
+
+
+                {% if reviews %}
+
+
+                    {% for review in reviews %}
+
+
+                    <div class="review-card">
+
+
+                        <!-- USER -->
+
+                        <div
+                            class="
+                                d-flex
+                                justify-content-between
+                                align-items-center
+                            "
+                        >
+
+                            <div>
+
+                                <div class="review-user">
+
+                                    {{ review.user.name }}
+
+                                </div>
+
+                                <div class="review-date">
+
+                                    {{ review.created_at.strftime(
+                                        "%d %b %Y"
+                                    ) }}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- RATING -->
+
+                            {% if review.rating > 0 %}
+
+                            <div class="review-rating">
+
+                                {% for i in range(1, 6) %}
+
+                                    {% if i <= review.rating %}
+
+                                        ★
+
+                                    {% else %}
+
+                                        ☆
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                        <!-- COMMENT -->
+
+                        <div class="review-comment">
+
+                            {{ review.comment }}
+
+                        </div>
+
+
+                        <!-- DELETE -->
+
+                        {% if
+                            session.get("user_id") == review.user_id
+                            or session.get("role") == "admin"
+                        %}
+
+                        <form
+                            action="{{ url_for(
+                                'product.delete_product_review',
+                                review_id=review.id
+                            ) }}"
+                            method="POST"
+                            class="mt-2"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-sm btn-outline-danger"
+                            >
+
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+
+                        <!-- ================================================= -->
+                        <!-- REPLIES -->
+                        <!-- ================================================= -->
+
+                        {% if review.replies %}
+
+
+                            {% for reply in review.replies %}
+
+
+                            <div class="reply-box">
+
+
+                                <div class="reply-user">
+
+                                    {{ reply.user.name }}
+
+                                    {% if
+                                        session.get("role") == "seller"
+                                        or session.get("role") == "admin"
+                                    %}
+
+                                    <span
+                                        class="
+                                            badge
+                                            bg-dark
+                                            ms-2
+                                        "
+                                    >
+
+                                        Seller/Admin
+
+                                    </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="review-date">
+
+                                    {{ reply.created_at.strftime(
+                                        "%d %b %Y"
+                                    ) }}
+
+                                </div>
+
+
+                                <p class="reply-text">
+
+                                    {{ reply.comment }}
+
+                                </p>
+
+
+                            </div>
+
+
+                            {% endfor %}
+
+
+                        {% endif %}
+
+
+                        <!-- ================================================= -->
+                        <!-- SELLER / ADMIN REPLY FORM -->
+                        <!-- ================================================= -->
+
+                        {% if
+                            session.get("role") == "seller"
+                            or session.get("role") == "admin"
+                        %}
+
+
+                        <div class="reply-form">
+
+
+                            <form
+                                action="{{ url_for(
+                                    'product.reply_product_review',
+                                    review_id=review.id
+                                ) }}"
+                                method="POST"
+                            >
+
+
+                                <div class="input-group">
+
+
+                                    <input
+                                        type="text"
+                                        name="reply"
+                                        class="form-control"
+                                        placeholder="Write a reply..."
+                                        required
+                                    >
+
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-dark"
+                                    >
+
+                                        Reply
+
+                                    </button>
+
+
+                                </div>
+
+
+                            </form>
+
+
+                        </div>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                <div class="text-center py-5">
+
+
+                    <h5>
+
+                        No reviews yet.
+
+                    </h5>
+
+
+                    <p class="text-muted">
+
+                        Be the first customer to review this product.
+
+                    </p>
+
+
+                </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- RIGHT SIDE: WRITE REVIEW -->
+            <!-- ================================================= -->
+
+            <div class="col-lg-4">
+
+
+                <div
+                    class="p-4"
+                    style="
+                        background:#f8f8f8;
+                        border:1px solid #e5e5e5;
+                    "
+                >
+
+
+                    <h4 class="fw-bold mb-3">
+
+                        Write a Review
+
+                    </h4>
+
+
+                    {% if session.get("role") == "customer" %}
+
+
+                    <form
+                        action="{{ url_for(
+                            'product.add_product_review',
+                            product_id=product.id
+                        ) }}"
+                        method="POST"
+                    >
+
+
+                        <!-- RATING -->
+
+                        <label class="form-label fw-bold">
+
+                            Your Rating
+
+                        </label>
+
+
+                        <div class="rating-stars mb-3">
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star5"
+                                value="5"
+                                required
+                            >
+
+                            <label
+                                for="star5"
+                                title="5 stars"
+                            >
+                                ★
+                            </label>
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star4"
+                                value="4"
+                            >
+
+                            <label
+                                for="star4"
+                                title="4 stars"
+                            >
+                                ★
+                            </label>
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star3"
+                                value="3"
+                            >
+
+                            <label
+                                for="star3"
+                                title="3 stars"
+                            >
+                                ★
+                            </label>
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star2"
+                                value="2"
+                            >
+
+                            <label
+                                for="star2"
+                                title="2 stars"
+                            >
+                                ★
+                            </label>
+
+
+                            <input
+                                type="radio"
+                                name="rating"
+                                id="star1"
+                                value="1"
+                            >
+
+                            <label
+                                for="star1"
+                                title="1 star"
+                            >
+                                ★
+                            </label>
+
+
+                        </div>
+
+
+                        <!-- COMMENT -->
+
+                        <label
+                            class="form-label fw-bold"
+                            for="comment"
+                        >
+
+                            Your Comment
+
+                        </label>
+
+
+                        <textarea
+                            name="comment"
+                            id="comment"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Write your experience..."
+                            required
+                        ></textarea>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-dark w-100 mt-3"
+                        >
+
+                            Submit Review
+
+                        </button>
+
+
+                    </form>
+
+
+                    {% else %}
+
+
+                    <p class="text-muted">
+
+                        Please login as a customer to write a review.
+
+                    </p>
+
+
+                    <a
+                        href="{{ url_for('auth.login') }}"
+                        class="btn btn-dark w-100"
+                    >
+
+                        Login
+
+                    </a>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

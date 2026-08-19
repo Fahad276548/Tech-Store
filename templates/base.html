@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        TechStore
+        {% endblock %}
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        :root {
+
+            --ink: #111111;
+
+            --ink-soft: #444444;
+
+            --line: #e7e7e7;
+
+            --bg: #ffffff;
+
+            --accent: #d0202a;
+
+        }
+
+        * {
+
+            font-family:
+                'Poppins',
+                'Segoe UI',
+                Arial,
+                sans-serif;
+
+        }
+        body {
+
+            background: var(--bg);
+
+            color: var(--ink);
+
+            margin: 0;
+
+        }
+
+        .top-bar {
+
+            background: var(--ink);
+
+            color: #ffffff;
+
+            text-align: center;
+
+            font-size: 12.5px;
+
+            letter-spacing: 0.6px;
+
+            padding: 9px 0;
+
+            text-transform: uppercase;
+
+        }
+
+        body {
+            background: #f6f7fb;
+        }
+
+        main {
+            background: #f6f7fb;
+        }
+
+        .card,
+        .product-card,
+        .category-card,
+        .checkout-card,
+        .order-card {
+            background: #ffffff;
+            border: 1px solid #e8eaf0;
+        }
+
+        section {
+            background: transparent;
+        }
+
+        .main-navbar {
+
+            background: #ffffff;
+
+            border-bottom: none;
+
+            padding: 18px 0 12px;
+
+        }
+
+
+        .brand {
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            color: var(--ink) !important;
+
+            text-decoration: none;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .navbar-icons a {
+
+            color: var(--ink);
+
+            font-size: 19px;
+
+            margin-left: 18px;
+
+            text-decoration: none;
+
+        }
+
+
+        .search-box {
+
+            border: 1px solid var(--line);
+
+            border-radius: 0;
+
+            overflow: hidden;
+
+            background: #ffffff;
+
+        }
+
+
+        .search-box input {
+
+            border: none;
+
+            box-shadow: none !important;
+
+        }
+
+
+        .search-box button {
+
+            border: none;
+
+            background: var(--ink);
+
+            color: #ffffff;
+
+            padding: 0 20px;
+
+        }
+
+
+        .cart-icon-wrapper {
+
+            position: relative;
+
+            display: inline-block;
+
+        }
+
+
+        .cart-badge {
+
+            position: absolute;
+
+            top: -10px;
+
+            right: -12px;
+
+            min-width: 18px;
+
+            height: 18px;
+
+            padding: 0 5px;
+
+            border-radius: 50%;
+
+            background: var(--accent);
+
+            color: #ffffff;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            line-height: 1;
+
+            z-index: 10;
+
+        }
+
+
+        .cart-badge.zero {
+
+            display: none;
+
+        }
+
+
+
+        .category-navbar {
+
+            background: #ffffff;
+
+            border-top: 1px solid var(--line);
+
+            border-bottom: 1px solid var(--line);
+
+        }
+
+
+        .category-navbar .nav-link {
+
+            color: var(--ink) !important;
+
+            font-weight: 600;
+
+            font-size: 13px;
+
+            letter-spacing: 0.8px;
+
+            padding: 13px 18px !important;
+
+            text-transform: uppercase;
+
+            position: relative;
+
+        }
+
+
+        .category-navbar .nav-link::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 18px;
+
+            right: 18px;
+
+            bottom: 8px;
+
+            height: 2px;
+
+            background: var(--accent);
+
+            transform: scaleX(0);
+
+            transition: transform 0.2s ease;
+
+        }
+
+
+        .category-navbar .nav-link:hover::after {
+
+            transform: scaleX(1);
+
+        }
+
+
+        .category-navbar .nav-link:hover {
+
+            color: var(--accent) !important;
+
+        }
+
+
+        .category-navbar .nav-item.dropdown:hover .dropdown-menu {
+
+            display: block;
+
+            margin-top: 0;
+
+        }
+
+
+        .category-navbar .dropdown-menu {
+
+            border: 1px solid var(--line);
+
+            border-radius: 0;
+
+            box-shadow:
+                0 8px 16px rgba(0, 0, 0, 0.08);
+
+            padding: 6px 0;
+
+        }
+
+
+        .category-navbar .dropdown-item {
+
+            font-size: 13px;
+
+            padding: 8px 18px;
+
+        }
+
+
+        .category-navbar .dropdown-item:hover {
+
+            background: #f4f4f4;
+
+            color: var(--accent);
+
+        }
+
+        .account-dropdown {
+
+            min-width: 230px;
+
+        }
+
+
+        .account-dropdown .dropdown-item {
+
+            padding: 10px 18px;
+
+            font-size: 15px;
+
+        }
+
+
+        .account-dropdown .dropdown-item:hover {
+
+            background: #f5f5f5;
+
+        }
+
+
+        .account-role {
+
+            padding: 10px 18px 8px;
+
+            font-size: 12px;
+
+            color: #777;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+
+        }
+
+
+        .account-user {
+
+            padding: 0 18px 10px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+        }
+
+
+        .blocked-login {
+
+            cursor: pointer;
+
+        }
+
+        .hero-slider {
+
+            width: 100%;
+
+        }
+
+
+        .hero-slide {
+
+            width: 100%;
+
+            height: 420px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            color: #ffffff;
+
+            position: relative;
+
+            background-repeat: no-repeat;
+
+        }
+
+
+        .hero-slide::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                rgba(0, 0, 0, 0.32);
+
+        }
+
+
+        .hero-slide-content {
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        .hero-slide-content h2 {
+
+            font-size: 40px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .hero-slide-content p {
+
+            font-size: 16px;
+
+        }
+
+
+        .hero-slide-content a {
+
+            display: inline-block;
+
+            margin-top: 10px;
+
+            background: #ffffff;
+
+            color: var(--ink);
+
+            padding: 10px 28px;
+
+            font-weight: 600;
+
+            font-size: 13px;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            text-decoration: none;
+
+        }
+
+
+        .hero-slide-content a:hover {
+
+            background: var(--accent);
+
+            color: #ffffff;
+
+        }
+
+
+        .carousel-indicators [data-bs-target] {
+
+            background-color: #ffffff;
+
+        }
+
+
+        .section-title {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.5px;
+
+            text-transform: uppercase;
+
+            text-align: center;
+
+            margin: 45px 0 25px;
+
+        }
+
+
+        .category-card {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            text-decoration: none;
+
+            color: var(--ink);
+
+        }
+
+
+        .category-icon {
+
+            width: 100%;
+
+            aspect-ratio: 1 / 1;
+
+            border-radius: 50%;
+
+            background: #f4f4f4;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 34px;
+
+            color: var(--ink);
+
+            transition: 0.2s;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .category-icon i {
+
+            font-size: 34px;
+
+        }
+
+
+        .category-card:hover .category-icon {
+
+            background: var(--ink);
+
+            color: #ffffff;
+
+            transform: translateY(-4px);
+
+        }
+
+
+        .category-card span {
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.5px;
+
+            text-transform: uppercase;
+
+        }
+
+        .product-card {
+
+            width: 100%;
+
+            height: 100%;
+
+            border: none !important;
+
+            border-radius: 0 !important;
+
+            overflow: hidden;
+
+            background: #ffffff;
+
+            transition: 0.2s;
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .product-image {
+
+            display: block;
+
+            width: 100%;
+
+            height: 260px;
+
+            object-fit: contain;
+
+            background: #f7f7f7;
+
+        }
+
+
+        .product-card .card-body {
+
+            padding: 14px 4px;
+
+            flex: 1;
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .product-card .card-title {
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+        }
+
+
+        .product-price {
+
+            color: var(--accent);
+
+            font-weight: 700;
+
+        }
+
+
+        .old-price {
+
+            color: #999;
+
+            text-decoration: line-through;
+
+            font-size: 12px;
+
+        }
+
+
+        .btn-danger {
+
+            background: var(--ink);
+
+            border-color: var(--ink);
+
+            border-radius: 0;
+
+            font-weight: 600;
+
+            letter-spacing: 0.5px;
+
+            font-size: 13px;
+
+            padding: 8px 20px;
+
+        }
+
+
+        .btn-danger:hover {
+
+            background: var(--accent);
+
+            border-color: var(--accent);
+
+        }
+
+
+
+        .product-description {
+
+            height: 72px;
+
+            overflow: hidden;
+
+            display: -webkit-box;
+
+            -webkit-box-orient: vertical;
+
+            -webkit-line-clamp: 3;
+
+            line-clamp: 3;
+
+            cursor: pointer;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .product-description.expanded {
+
+            height: auto;
+
+            display: block;
+
+            overflow: visible;
+
+        }
+
+
+
+        .product-buttons {
+
+            display: flex;
+
+            gap: 8px;
+
+            width: 100%;
+
+        }
+
+
+        .product-buttons form {
+
+            flex: 1;
+
+            margin: 0;
+
+        }
+
+
+        .product-buttons a,
+        .product-buttons button {
+
+            width: 100%;
+
+            min-height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .product-buttons>a {
+
+            flex: 1;
+
+        }
+
+        .newsletter {
+
+            background: #f4f4f4;
+
+            padding: 40px 0;
+
+            text-align: center;
+
+        }
+
+
+        .newsletter h4 {
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .newsletter-text {
+
+            font-size: 13px;
+
+            color: #666666;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .newsletter form {
+
+            max-width: 420px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+        }
+
+
+        .newsletter input {
+
+            border: 1px solid var(--ink);
+
+            border-right: none;
+
+            padding: 10px 14px;
+
+            flex: 1;
+
+            font-size: 13px;
+
+            outline: none;
+
+        }
+
+
+        .newsletter input:focus {
+
+            box-shadow: none;
+
+        }
+
+
+        .newsletter button {
+
+            background: var(--ink);
+
+            color: #ffffff;
+
+            border: 1px solid var(--ink);
+
+            padding: 0 20px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            transition: 0.2s;
+
+        }
+
+
+        .newsletter button:hover {
+
+            background: var(--accent);
+
+            border-color: var(--accent);
+
+        }
+
+
+        .newsletter .alert {
+
+            border-radius: 0;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        footer {
+
+            background: #111111 !important;
+
+            margin-top: 0;
+
+        }
+
+
+        footer h6 {
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        footer a {
+
+            font-size: 13px;
+
+            color: #cccccc !important;
+
+            text-decoration: none;
+
+            line-height: 2;
+
+        }
+
+
+        footer a:hover {
+
+            color: #ffffff !important;
+
+        }
+
+
+
+        .social-icons a {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 32px;
+
+            height: 32px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            color: #ffffff !important;
+
+            margin-right: 8px;
+
+            font-size: 15px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .social-icons a:hover {
+
+            background: var(--accent);
+
+        }
+
+
+        @media (max-width: 1199px) {
+
+            .main-navbar .container,
+            .category-navbar .container,
+            footer .container {
+                max-width: 100%;
+            }
+
+            .brand {
+                font-size: 26px;
+            }
+
+            .category-navbar .nav-link {
+                padding-left: 13px !important;
+                padding-right: 13px !important;
+                font-size: 12px;
+            }
+
+        }
+
+
+        @media (max-width: 991px) {
+
+            .main-navbar {
+                padding: 14px 0 10px;
+            }
+
+            .main-navbar .container {
+                position: relative;
+            }
+
+            .brand {
+                font-size: 25px;
+                letter-spacing: 1.5px;
+            }
+
+            .navbar-toggler {
+                border: 1px solid var(--line);
+                border-radius: 0;
+                padding: 6px 9px;
+            }
+
+            .navbar-toggler:focus {
+                box-shadow: none;
+            }
+
+            .navbar-collapse {
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100%;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                margin-top: 10px;
+                margin-bottom: 12px !important;
+            }
+
+            .search-box input {
+                min-width: 0;
+                font-size: 13px;
+            }
+
+            .search-box button {
+                padding: 0 17px;
+            }
+
+            .navbar-collapse .navbar-nav {
+                width: 100%;
+            }
+
+            .navbar-collapse .navbar-nav .nav-item {
+                width: 100%;
+            }
+
+            .navbar-collapse .navbar-nav .nav-link {
+                padding: 10px 4px !important;
+            }
+
+            .navbar-collapse .dropdown-menu {
+                position: static;
+                float: none;
+                width: 100%;
+                box-shadow: none;
+            }
+
+            .category-navbar {
+                overflow: hidden;
+            }
+
+            .category-navbar .container {
+                max-width: 100%;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start !important;
+                scrollbar-width: none;
+            }
+
+            .category-navbar .container::-webkit-scrollbar {
+                display: none;
+            }
+
+            .category-navbar .navbar-nav {
+                flex-wrap: nowrap !important;
+                width: max-content;
+                max-width: none;
+            }
+
+            .category-navbar .nav-item {
+                flex: 0 0 auto;
+            }
+
+            .category-navbar .nav-link {
+                padding: 12px 14px !important;
+                font-size: 11px;
+                letter-spacing: 0.5px;
+            }
+
+            .category-navbar .nav-link::after {
+                left: 14px;
+                right: 14px;
+            }
+
+
+            .category-navbar .nav-item.dropdown:hover .dropdown-menu {
+                display: none;
+            }
+
+            .category-navbar .nav-item.dropdown.show .dropdown-menu {
+                display: block;
+            }
+
+            .category-navbar .dropdown-menu {
+                max-width: calc(100vw - 30px);
+            }
+
+            .account-dropdown {
+                min-width: 220px;
+            }
+
+            .hero-slide {
+                height: 360px;
+            }
+
+            .hero-slide-content {
+                padding: 0 25px;
+                max-width: 100%;
+            }
+
+            .hero-slide-content h2 {
+                font-size: 32px;
+                line-height: 1.2;
+            }
+
+            .hero-slide-content p {
+                font-size: 14px;
+            }
+
+            .section-title {
+                margin-top: 35px;
+            }
+
+            .category-card span {
+                font-size: 12px;
+            }
+
+            .category-icon,
+            .category-icon i {
+                font-size: 30px;
+            }
+
+            .newsletter {
+                padding: 35px 20px;
+            }
+
+            .newsletter form {
+                width: 100%;
+                max-width: 420px;
+            }
+
+            footer .container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+        }
+
+        @media (max-width: 575px) {
+
+            html,
+            body {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .top-bar {
+                width: 100%;
+                font-size: 9.5px;
+                line-height: 16px;
+                letter-spacing: 0.3px;
+                padding: 7px 8px;
+                box-sizing: border-box;
+            }
+
+            .main-navbar {
+                padding: 11px 0 8px;
+            }
+
+            .main-navbar .container {
+                width: 100%;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .brand {
+                font-size: 21px;
+                letter-spacing: 1px;
+            }
+
+            .navbar-toggler {
+                padding: 5px 8px;
+                font-size: 15px;
+            }
+
+            .navbar-icons {
+                display: none !important;
+            }
+
+            .navbar-collapse {
+                width: 100%;
+                margin-top: 8px !important;
+            }
+
+            .search-box {
+                width: 100%;
+                height: 42px;
+                margin: 8px 0 10px !important;
+            }
+
+            .search-box input {
+                height: 40px;
+                min-width: 0;
+                padding: 7px 10px;
+                font-size: 12px;
+            }
+
+            .search-box button {
+                height: 40px;
+                padding: 0 14px;
+            }
+
+            .navbar-collapse .navbar-nav {
+                width: 100%;
+            }
+
+            .navbar-collapse .navbar-nav .nav-item {
+                width: 100%;
+            }
+
+            .navbar-collapse .navbar-nav .nav-link {
+                width: 100%;
+                padding: 9px 4px !important;
+                font-size: 12px;
+            }
+
+            .navbar-collapse .account-dropdown {
+                min-width: 100%;
+            }
+
+
+            .category-navbar {
+                width: 100%;
+            }
+
+            .category-navbar .container {
+                width: 100%;
+                max-width: 100%;
+                padding-left: 0;
+                padding-right: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start !important;
+                scrollbar-width: none;
+            }
+
+            .category-navbar .container::-webkit-scrollbar {
+                display: none;
+            }
+
+            .category-navbar .navbar-nav {
+                flex-wrap: nowrap !important;
+                width: max-content;
+                min-width: max-content;
+            }
+
+            .category-navbar .nav-item {
+                flex: 0 0 auto;
+            }
+
+            .category-navbar .nav-link {
+                font-size: 9.5px;
+                letter-spacing: 0.3px;
+                padding: 10px 11px !important;
+            }
+
+            .category-navbar .nav-link::after {
+                left: 11px;
+                right: 11px;
+                bottom: 5px;
+            }
+
+            .category-navbar .dropdown-menu {
+                position: absolute;
+                max-width: calc(100vw - 20px);
+                overflow-x: hidden;
+            }
+
+
+            .hero-slide {
+                height: 260px;
+                min-height: 260px;
+            }
+
+            .hero-slide-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 0 18px;
+                box-sizing: border-box;
+            }
+
+            .hero-slide-content h2 {
+                font-size: 23px;
+                line-height: 1.2;
+                margin-bottom: 8px;
+            }
+
+            .hero-slide-content p {
+                font-size: 12px;
+                line-height: 18px;
+            }
+
+            .hero-slide-content a {
+                padding: 8px 18px;
+                font-size: 10px;
+                letter-spacing: 0.7px;
+            }
+
+            .carousel-control-prev,
+            .carousel-control-next {
+                width: 12%;
+            }
+
+            .carousel-indicators {
+                margin-bottom: 8px;
+            }
+
+
+            .section-title {
+                font-size: 16px;
+                margin: 28px 0 18px;
+            }
+
+            .category-icon {
+                font-size: 24px;
+                margin-bottom: 7px;
+            }
+
+            .category-icon i {
+                font-size: 24px;
+            }
+
+            .category-card span {
+                font-size: 9px;
+                letter-spacing: 0.2px;
+                text-align: center;
+                line-height: 14px;
+            }
+
+
+            .product-image {
+                height: 220px;
+            }
+
+            .product-card .card-body {
+                padding: 12px 3px;
+            }
+
+            .product-card .card-title {
+                font-size: 13px;
+            }
+
+            .product-buttons {
+                gap: 6px;
+            }
+
+            .product-buttons a,
+            .product-buttons button {
+                min-height: 40px;
+            }
+
+
+            .newsletter {
+                width: 100%;
+                padding: 30px 15px;
+                box-sizing: border-box;
+            }
+
+            .newsletter h4 {
+                font-size: 17px;
+                line-height: 22px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter-text {
+                font-size: 12px;
+                line-height: 18px;
+                padding: 0 10px;
+            }
+
+            .newsletter form {
+                width: 100%;
+                max-width: 100%;
+                display: flex;
+            }
+
+            .newsletter input {
+                min-width: 0;
+                width: 100%;
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .newsletter button {
+                flex-shrink: 0;
+                padding: 0 13px;
+                font-size: 10px;
+                white-space: nowrap;
+            }
+
+            .newsletter .alert {
+                font-size: 11px;
+                margin-left: 5px;
+                margin-right: 5px;
+            }
+
+
+            footer {
+                width: 100%;
+                overflow: hidden;
+            }
+
+            footer .container {
+                width: 100%;
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            footer h6 {
+                font-size: 11px;
+                margin-bottom: 10px;
+            }
+
+            footer a {
+                font-size: 11px;
+                line-height: 1.9;
+            }
+
+            .social-icons a {
+                width: 30px;
+                height: 30px;
+                margin-right: 5px;
+                font-size: 14px;
+            }
+
+        }
+
+        @media (max-width: 375px) {
+
+            .top-bar {
+                font-size: 8.5px;
+                padding-left: 5px;
+                padding-right: 5px;
+            }
+
+            .brand {
+                font-size: 18px;
+                letter-spacing: 0.7px;
+            }
+
+            .navbar-toggler {
+                padding: 4px 7px;
+            }
+
+            .hero-slide {
+                height: 230px;
+                min-height: 230px;
+            }
+
+            .hero-slide-content h2 {
+                font-size: 20px;
+            }
+
+            .hero-slide-content p {
+                font-size: 11px;
+            }
+
+            .hero-slide-content a {
+                padding: 7px 15px;
+                font-size: 9px;
+            }
+
+            .category-navbar .nav-link {
+                font-size: 8.5px;
+                padding-left: 9px !important;
+                padding-right: 9px !important;
+            }
+
+            .category-navbar .nav-link::after {
+                left: 9px;
+                right: 9px;
+            }
+
+            .section-title {
+                font-size: 15px;
+            }
+
+            .category-card span {
+                font-size: 8px;
+            }
+
+            .category-icon,
+            .category-icon i {
+                font-size: 21px;
+            }
+
+            .newsletter {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .newsletter input {
+                font-size: 10px;
+            }
+
+            .newsletter button {
+                padding-left: 10px;
+                padding-right: 10px;
+                font-size: 9px;
+            }
+
+        }
+
+        @media (max-width: 767px) and (orientation: landscape) {
+
+            .hero-slide {
+                height: 300px;
+            }
+
+            .hero-slide-content h2 {
+                font-size: 24px;
+            }
+
+        }
+ 
+    </style>
+
+</head>
+
+
+<body>
+    <div class="top-bar">
+
+        Enjoy Free Shipping On All Prepaid Orders
+
+    </div>
+    <nav class="navbar navbar-expand-lg main-navbar">
+
+        <div class="container justify-content-between">
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <a class="brand mx-auto" href="{{ url_for('home') }}">
+
+                TechStore
+
+            </a>
+            <div class="navbar-icons d-none d-lg-flex align-items-center">
+
+
+                <a href="{{ url_for('customer.customer_dashboard') }}" title="Products">
+
+                    <i class="bi bi-bag"></i>
+
+                </a>
+
+
+                <a href="{{ url_for('customer.cart') }}" title="Cart" class="cart-icon-wrapper">
+
+                    <i class="bi bi-cart3"></i>
+
+
+                    {% set cart_count = namespace(total=0) %}
+
+
+                    {% for item in session.get('cart', []) %}
+
+                    {% set cart_count.total =
+                    cart_count.total +
+                    item.quantity %}
+
+                    {% endfor %}
+
+
+                    <span class="cart-badge
+                        {% if cart_count.total == 0 %}
+                            zero
+                        {% endif %}">
+
+                        {{ cart_count.total }}
+
+                    </span>
+
+                </a>
+                <div class="dropdown ms-3">
+
+                    <a href="#" class="text-dark text-decoration-none dropdown-toggle" data-bs-toggle="dropdown"
+                        aria-expanded="false" title="Account">
+
+                        <i class="bi bi-person"></i>
+
+                    </a>
+
+
+                    <ul class="dropdown-menu dropdown-menu-end account-dropdown">
+
+                        {% if session.get('role') %}
+
+
+                        <li>
+
+                            <div class="account-role">
+
+                                Logged in as
+
+                            </div>
+
+                        </li>
+
+
+                        <li>
+
+                            <div class="account-user">
+
+                                {% if session.get('role') == 'customer' %}
+
+                                Customer
+
+                                {% elif session.get('role') == 'seller' %}
+
+                                Seller
+
+                                {% elif session.get('is_super_admin') %}
+
+                                Super Admin
+
+                                {% elif session.get('role') == 'admin' %}
+
+                                Admin
+
+                                {% else %}
+
+                                {{ session.get('role') }}
+
+                                {% endif %}
+
+                            </div>
+
+                        </li>
+
+
+                        <li>
+
+                            <hr class="dropdown-divider">
+
+                        </li>
+
+
+                        {% if session.get('role') == 'customer' %}
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for('customer.profile') }}">
+
+                                <i class="bi bi-person-circle me-2"></i>
+
+                                My Profile
+
+                            </a>
+
+                        </li>
+
+                        {% endif %}
+
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for('auth.logout') }}">
+
+                                <i class="bi bi-box-arrow-right me-2"></i>
+
+                                Logout
+
+                            </a>
+
+                        </li>
+
+
+                        {% else %}
+
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for('auth.login') }}">
+
+                                Customer Login
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for('auth.register') }}">
+
+                                Register
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <hr class="dropdown-divider">
+
+                        </li>
+
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for('seller.seller_login') }}">
+
+                                Seller Login
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for('seller.seller_register') }}">
+
+                                Register as Seller
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <hr class="dropdown-divider">
+
+                        </li>
+
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for('admin.admin_login') }}">
+
+                                Admin Login
+
+                            </a>
+
+                        </li>
+
+
+                        {% endif %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+            <div class="collapse navbar-collapse mt-3" id="mainNavbar">
+                <form class="d-flex flex-grow-1 search-box mb-3" method="GET" action="{{ url_for('home') }}">
+
+                    <input class="form-control" type="search" name="search" placeholder="Search Products..."
+                        value="{{ request.args.get('search', '') }}">
+
+
+                    <button type="submit">
+
+                        <i class="bi bi-search"></i>
+
+                    </button>
+
+                </form>
+
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="{{ url_for('customer.customer_dashboard') }}">
+
+                            <i class="bi bi-bag"></i>
+
+                            Products
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link cart-icon-wrapper" href="{{ url_for('customer.cart') }}">
+
+                            <i class="bi bi-cart3"></i>
+
+                            My Cart
+
+
+                            {% set cart_count =
+                            namespace(total=0) %}
+
+
+                            {% for item in session.get('cart', []) %}
+
+                            {% set cart_count.total =
+                            cart_count.total +
+                            item.quantity %}
+
+                            {% endfor %}
+
+
+                            <span class="cart-badge
+                                {% if cart_count.total == 0 %}
+                                    zero
+                                {% endif %}">
+
+                                {{ cart_count.total }}
+
+                            </span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+
+                            <i class="bi bi-person"></i>
+
+
+                            {% if session.get('role') %}
+
+
+                            {% if session.get('role') == 'customer' %}
+
+                            Customer
+
+                            {% elif session.get('role') == 'seller' %}
+
+                            Seller
+
+                            {% elif session.get('is_super_admin') %}
+
+                            Super Admin
+
+                            {% elif session.get('role') == 'admin' %}
+
+                            Admin
+
+                            {% else %}
+
+                            Account
+
+                            {% endif %}
+
+
+                            {% else %}
+
+                            Account
+
+                            {% endif %}
+
+                        </a>
+
+
+                        <ul class="dropdown-menu account-dropdown">
+
+
+                            {% if session.get('role') %}
+
+
+                            <li>
+
+                                <div class="account-role">
+
+                                    Currently Logged In
+
+                                </div>
+
+                            </li>
+
+
+                            <li>
+
+                                <div class="account-user">
+
+
+                                    {% if session.get('role') == 'customer' %}
+
+                                    Customer Account
+
+                                    {% elif session.get('role') == 'seller' %}
+
+                                    Seller Account
+
+                                    {% elif session.get('is_super_admin') %}
+
+                                    Super Admin Account
+
+                                    {% elif session.get('role') == 'admin' %}
+
+                                    Admin Account
+
+                                    {% else %}
+
+                                    {{ session.get('role') }}
+
+                                    {% endif %}
+
+
+                                </div>
+
+                            </li>
+
+
+                            <li>
+
+                                <hr class="dropdown-divider">
+
+                            </li>
+
+
+                            {% if session.get('role') == 'customer' %}
+
+                            <li>
+
+                                <a class="dropdown-item" href="{{ url_for('customer.profile') }}">
+
+                                    <i class="bi bi-person-circle me-2"></i>
+
+                                    My Profile
+
+                                </a>
+
+                            </li>
+
+                            {% endif %}
+
+
+                            <li>
+
+                                <a class="dropdown-item" href="{{ url_for('auth.logout') }}">
+
+                                    <i class="bi bi-box-arrow-right me-2"></i>
+
+                                    Logout
+
+                                </a>
+
+                            </li>
+
+
+                            {% else %}
+
+
+                            <li>
+
+                                <a class="dropdown-item" href="{{ url_for('auth.login') }}">
+
+                                    Customer Login
+
+                                </a>
+
+                            </li>
+
+
+                            <li>
+
+                                <a class="dropdown-item" href="{{ url_for('auth.register') }}">
+
+                                    Register
+
+                                </a>
+
+                            </li>
+
+
+                            <li>
+
+                                <hr class="dropdown-divider">
+
+                            </li>
+
+
+                            <li>
+
+                                <a class="dropdown-item" href="{{ url_for('seller.seller_login') }}">
+
+                                    Seller Login
+
+                                </a>
+
+                            </li>
+
+
+                            <li>
+
+                                <a class="dropdown-item" href="{{ url_for('seller.seller_register') }}">
+
+                                    Register as Seller
+
+                                </a>
+
+                            </li>
+
+
+                            <li>
+
+                                <hr class="dropdown-divider">
+
+                            </li>
+
+
+                            <li>
+
+                                <a class="dropdown-item" href="{{ url_for('admin.admin_login') }}">
+
+                                    Admin Login
+
+                                </a>
+
+                            </li>
+
+
+                            {% endif %}
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <nav class="navbar navbar-expand-lg category-navbar py-0">
+
+        <div class="container justify-content-center">
+
+            <ul class="navbar-nav flex-row flex-wrap justify-content-center">
+
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="{{ url_for('home') }}">
+
+                        HOME
+
+                    </a>
+
+                </li>
+
+
+
+                {% for category in categories %}
+
+
+                <li class="nav-item dropdown">
+
+
+                    {% if category.subcategories %}
+
+
+                    <a class="nav-link dropdown-toggle" href="{{ url_for(
+                                    'home',
+                                    category_id=category.id
+                                ) }}" role="button" data-bs-toggle="dropdown">
+
+                        {{ category.name|upper }}
+
+                    </a>
+
+
+                    <ul class="dropdown-menu">
+
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for(
+                                            'home',
+                                            category_id=category.id
+                                        ) }}">
+
+                                All {{ category.name }}
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <hr class="dropdown-divider">
+
+                        </li>
+
+
+                        {% for sub in category.subcategories %}
+
+
+                        <li>
+
+                            <a class="dropdown-item" href="{{ url_for(
+                                                'home',
+                                                category_id=sub.id
+                                            ) }}">
+
+                                {{ sub.name }}
+
+                            </a>
+
+                        </li>
+                        {% endfor %}
+
+                    </ul>
+                    {% else %}
+                    <a class="nav-link" href="{{ url_for(
+                                    'home',
+                                    category_id=category.id
+                                ) }}">
+
+                        {{ category.name|upper }}
+
+                    </a>
+                    {% endif %}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <main>
+        {% block hero %}
+
+        {% if banners %}
+        <div id="heroSlider" class="carousel slide hero-slider" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                {% for banner in banners %}
+
+                <div class="carousel-item
+                                {% if loop.first %}
+                                    active
+                                {% endif %}">
+                    <div class="hero-slide" style="
+                                        background-image:
+                                        url('{{ url_for(
+                                            'static',
+                                            filename='images/' + banner.image
+                                        ) }}');
+
+                                        background-size: cover;
+
+                                        background-position: center;
+                                         ">
+
+                        <div class="hero-slide-content">
+                            {% if banner.title %}
+                            <h2>
+                                {{ banner.title }}
+                            </h2>
+                            {% endif %}
+                            {% if banner.subtitle %}
+                            <p class="mb-0">
+
+                                {{ banner.subtitle }}
+                            </p>
+
+                            {% endif %}
+
+                            {% if
+                            banner.button_text
+                            and
+                            banner.button_link
+                            %}
+                            <a href="{{ banner.button_link }}">
+
+                                {{ banner.button_text }}
+
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">
+                    Previous
+                </span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">
+                    Next
+                </span>
+            </button>
+            <div class="carousel-indicators">
+                {% for banner in banners %}
+                <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="{{ loop.index0 }}" class="
+                                    {% if loop.first %}
+                                        active
+                                    {% endif %}
+                                "></button>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% endblock %}
+
+        <div class="container">
+
+
+            <h4 class="section-title">
+
+                Shop By Category
+
+            </h4>
+
+
+            <div class="row g-4 mb-4">
+
+
+                {% for category in categories %}
+
+
+                <div class="col-4 col-md-2">
+
+
+                    <a href="{{ url_for(
+                                'home',
+                                category_id=category.id
+                            ) }}" class="category-card">
+
+
+                        <div class="category-icon">
+
+
+                            {% set cat =
+                            category.name|lower %}
+
+
+                            {% if
+                            'mobile' in cat
+                            or
+                            'phone' in cat
+                            %}
+
+                            <i class="bi bi-phone"></i>
+
+
+                            {% elif
+                            'laptop' in cat
+                            or
+                            'computer' in cat
+                            %}
+
+                            <i class="bi bi-laptop"></i>
+
+
+                            {% elif
+                            'headphone' in cat
+                            or
+                            'audio' in cat
+                            %}
+
+                            <i class="bi bi-headphones"></i>
+
+
+                            {% elif
+                            'watch' in cat
+                            %}
+
+                            <i class="bi bi-smartwatch"></i>
+
+
+                            {% elif
+                            'camera' in cat
+                            %}
+
+                            <i class="bi bi-camera"></i>
+
+
+                            {% elif
+                            'gaming' in cat
+                            or
+                            'game' in cat
+                            %}
+
+                            <i class="bi bi-controller"></i>
+
+
+                            {% elif
+                            'keyboard' in cat
+                            %}
+
+                            <i class="bi bi-keyboard"></i>
+
+
+                            {% elif
+                            'mouse' in cat
+                            %}
+
+                            <i class="bi bi-mouse"></i>
+
+
+                            {% elif
+                            'tv' in cat
+                            or
+                            'television' in cat
+                            %}
+
+                            <i class="bi bi-tv"></i>
+
+
+                            {% elif
+                            'tablet' in cat
+                            %}
+
+                            <i class="bi bi-tablet"></i>
+
+
+                            {% elif
+                            'speaker' in cat
+                            %}
+
+                            <i class="bi bi-speaker"></i>
+
+
+                            {% elif
+                            'charger' in cat
+                            or
+                            'accessor' in cat
+                            %}
+
+                            <i class="bi bi-plug"></i>
+
+
+                            {% else %}
+
+                            <i class="bi bi-box-seam"></i>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                        <span>
+
+                            {{ category.name }}
+
+                        </span>
+
+
+                    </a>
+
+                </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+        </div>
+
+         
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+<div class="newsletter" id="newsletter">
+    <div class="container">
+
+        <h4>Join Our Newsletter</h4>
+
+        <p class="newsletter-text">
+            Subscribe to get updates about new products,
+            latest arrivals and special offers.
+        </p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div
+                        class="alert alert-{{ category }} alert-dismissible fade show mx-auto"
+                        style="max-width:420px;"
+                        role="alert"
+                    >
+                       {{ message }}
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close"
+                        ></button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+        <form
+            method="POST"
+            action="{{ url_for('newsletter_subscribe') }}"
+        >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <button type="submit">
+                Subscribe
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<footer class="text-white pt-4 pb-3">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-6 col-md-3 mb-3">
+
+                <h6>
+                    COMPANY
+                </h6>
+
+                <div class="d-flex flex-column">
+
+                    <a href="{{ url_for('customer.about_us') }}">
+                        About Us
+                    </a>
+
+                    <a href="{{ url_for('home') }}">
+                        All Products
+                    </a>
+
+                    <a href="{{ url_for('customer.cart') }}">
+                        My Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3 mb-3">
+
+                <h6>
+                    CATEGORIES
+                </h6>
+
+                <div class="d-flex flex-column">
+
+                    {% for category in categories[:5] %}
+
+                    <a href="{{ url_for('home', category_id=category.id) }}">
+                        {{ category.name }}
+                    </a>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3 mb-3">
+
+                <h6>
+                    HELP
+                </h6>
+
+                <div class="d-flex flex-column">
+
+                    <a href="{{ url_for('auth.login') }}">
+                        Order Status
+                    </a>
+
+                    <a href="{{ url_for('customer.shipping_delivery') }}">
+                        Shipping &amp; Delivery
+                    </a>
+
+                    <a href="{{ url_for('customer.return_exchange') }}">
+                        Return &amp; Exchange
+                    </a>
+
+                    <a href="{{ url_for('customer.faqs') }}">
+                        FAQs
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-3 mb-3">
+
+                <h6>
+                    FOLLOW US
+                </h6>
+
+                <div class="social-icons mb-3">
+
+                    <a href="https://www.instagram.com/fahad._.herex?igsh=aXA5OTA5cTE5YmZ0" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="bi bi-instagram"></i></a>
+
+                    <a href="https://www.facebook.com/share/1Be97cNRvx/" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="bi bi-facebook"></i></a>
+
+                    <a href="https://www.tiktok.com/@fahad._.herex?_r=1&_t=ZS-990RlehZAng" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="bi bi-tiktok"></i></a>
+
+                    <a href="https://wa.me/923448385257" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+                </div>
+
+
+                <h6 style="font-size:12px;">
+                    CUSTOMER CARE
+                </h6>
+
+
+                <p style="font-size:12px; color:#bbb; margin-bottom:2px;">
+                    <a href="mailto:fahadiqbal1505@gmail.com" style="color:#bbb; text-decoration:none;">fahadiqbal1505@gmail.com</a>
+                </p>
+
+
+                <p style="font-size:12px; color:#bbb; margin-bottom:2px;">
+                    <a href="tel:+923448385257" style="color:#bbb; text-decoration:none;">+92 344 8385257</a>
+                </p>
+
+
+                <p style="font-size:12px; color:#bbb;">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Lahore%2C%20Pakistan" target="_blank" rel="noopener noreferrer" style="color:#bbb; text-decoration:none;">Lahore, Pakistan</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="text-center border-top border-secondary pt-2 mt-2" style="font-size:12px; color:#999;">
+
+        © 2026 TechStore. All Rights Reserved.
+
+    </div>
+
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

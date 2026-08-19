@@ -1,0 +1,1339 @@
+{% extends "base.html" %}
+
+{% block title %}TechStore - Home{% endblock %}
+
+
+{% block content %}
+
+<style>
+
+/* =========================================================
+   HOME PAGE
+   RESPONSIVE PRODUCT CARDS
+   ========================================================= */
+
+.home-product-card {
+    width: 100%;
+    min-height: 520px;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.home-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE
+   ========================================================= */
+
+.home-product-image-box {
+    width: 100%;
+    height: 250px;
+    min-height: 250px;
+    flex-shrink: 0;
+    position: relative;
+    background: #eeeafd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.home-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 18px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.home-product-card:hover .home-product-image {
+    transform: scale(1.04);
+}
+
+
+/* =========================================================
+   NO IMAGE
+   ========================================================= */
+
+.home-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 7px;
+    color: #888;
+    font-size: 14px;
+}
+
+.home-no-image i {
+    font-size: 42px;
+}
+
+
+/* =========================================================
+   WISHLIST
+   ========================================================= */
+
+.home-wishlist-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(91, 79, 145, 0.9);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.2s ease;
+}
+
+.home-wishlist-btn:hover {
+    background: #51477f;
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   PRODUCT INFORMATION
+   ========================================================= */
+
+.home-product-info {
+    width: 100%;
+    min-height: 270px;
+    height: 270px;
+    padding: 15px 16px 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+
+/* PRODUCT NAME */
+
+.home-product-name {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    margin: 0 0 5px;
+    color: #303039;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 700;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+
+/* CATEGORY */
+
+.home-product-category {
+    width: fit-content;
+    max-width: 100%;
+    height: 22px;
+    line-height: 20px;
+    padding: 0 7px;
+    margin-bottom: 6px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    color: #555;
+    background: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+
+
+/* DESCRIPTION */
+
+.home-product-description {
+    width: 100%;
+    height: 63px;
+    margin: 0 0 5px;
+    color: #555;
+    font-size: 13px;
+    line-height: 21px;
+    overflow: hidden;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.home-product-description.show-full-description {
+    height: 105px;
+    overflow-y: auto;
+    display: block;
+}
+
+
+/* =========================================================
+   STOCK
+   ========================================================= */
+
+.home-stock {
+    width: 100%;
+    height: 18px;
+    margin-bottom: 5px;
+    color: #777;
+    font-size: 11px;
+    line-height: 18px;
+}
+
+.home-out-stock {
+    color: #dc3545;
+}
+
+
+/* =========================================================
+   PRICE + CART
+   ========================================================= */
+
+.home-price-cart-row {
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-sizing: border-box;
+    margin-top: auto;
+}
+
+.home-price-area {
+    width: 38%;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.home-price-label {
+    display: block;
+    color: #555;
+    font-size: 9px;
+    line-height: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.home-product-price {
+    display: block;
+    color: #292929;
+    font-size: 20px;
+    line-height: 25px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-cart-form {
+    width: 62%;
+    height: 45px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.home-cart-button {
+    width: 100%;
+    height: 45px;
+    border: none;
+    border-radius: 8px;
+    background: #625791;
+    color: #ffffff;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.home-cart-button:hover {
+    background: #51477f;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.home-disabled-button {
+    background: #999999;
+    cursor: not-allowed;
+}
+
+.home-disabled-button:hover {
+    background: #999999;
+    transform: none;
+}
+
+
+/* =========================================================
+   VIEW DETAILS
+   ========================================================= */
+
+.home-view-details {
+    width: 100%;
+    height: 32px;
+    min-height: 32px;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #555555;
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.home-view-details:hover {
+    color: #625791;
+    text-decoration: none;
+}
+
+.home-view-details i {
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   DEAL OF THE DAY
+   ========================================================= */
+
+.deal-box {
+    background: #f5f3fb;
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.deal-image {
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 575px) {
+
+    .home-product-card {
+        min-height: 0;
+        height: auto;
+        border-radius: 12px;
+    }
+
+    .home-product-image-box {
+        height: 175px;
+        min-height: 175px;
+    }
+
+    .home-product-image {
+        padding: 10px;
+    }
+
+    .home-wishlist-btn {
+        width: 32px;
+        height: 32px;
+        top: 8px;
+        right: 8px;
+        font-size: 15px;
+    }
+
+    .home-product-info {
+        height: auto;
+        min-height: 265px;
+        padding: 11px 10px 10px;
+    }
+
+    .home-product-name {
+        height: 40px;
+        min-height: 40px;
+        font-size: 15px;
+        line-height: 20px;
+        margin-bottom: 4px;
+    }
+
+    .home-product-category {
+        height: 19px;
+        line-height: 17px;
+        padding: 0 5px;
+        margin-bottom: 5px;
+        font-size: 8px;
+    }
+
+    .home-product-description {
+        height: 54px;
+        font-size: 11px;
+        line-height: 18px;
+        margin-bottom: 4px;
+    }
+
+    .home-product-description.show-full-description {
+        height: 90px;
+    }
+
+    .home-stock {
+        height: 17px;
+        line-height: 17px;
+        font-size: 9px;
+        margin-bottom: 4px;
+    }
+
+    .home-price-cart-row {
+        height: auto;
+        min-height: 42px;
+        gap: 5px;
+    }
+
+    .home-price-area {
+        width: 40%;
+        height: 42px;
+    }
+
+    .home-price-label {
+        font-size: 7px;
+        line-height: 10px;
+    }
+
+    .home-product-price {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .home-cart-form {
+        width: 60%;
+        height: 40px;
+    }
+
+    .home-cart-button {
+        height: 40px;
+        min-height: 40px;
+        padding: 0 5px;
+        border-radius: 6px;
+        gap: 4px;
+        font-size: 10px;
+    }
+
+    .home-cart-button i {
+        font-size: 11px;
+    }
+
+    .home-view-details {
+        height: 27px;
+        min-height: 27px;
+        margin-top: 4px;
+        font-size: 10px;
+    }
+
+    .home-view-details i {
+        font-size: 9px;
+    }
+
+
+    /* Home section heading */
+
+    .container.py-5 {
+        padding-top: 25px !important;
+        padding-bottom: 25px !important;
+    }
+
+    .container.py-5 > .d-flex {
+        margin-bottom: 20px !important;
+    }
+
+    .container.py-5 > .d-flex h3 {
+        font-size: 20px;
+    }
+
+    .container.py-5 > .d-flex p {
+        font-size: 12px;
+    }
+
+
+    /* Product grid spacing */
+
+    .product-grid {
+        --bs-gutter-x: 10px;
+        --bs-gutter-y: 15px;
+    }
+
+
+    /* New arrivals */
+
+    .mt-5 {
+        margin-top: 35px !important;
+    }
+
+    .mt-5 h3 {
+        font-size: 20px;
+    }
+
+    .mt-5 p {
+        font-size: 12px;
+    }
+
+
+    /* Deal */
+
+    .deal-box {
+        padding: 18px 14px;
+        border-radius: 12px;
+        margin-top: 30px !important;
+    }
+
+    .deal-image {
+        height: 200px;
+        width: 100%;
+    }
+
+    .deal-box h2 {
+        font-size: 21px;
+        margin-top: 12px !important;
+    }
+
+    .deal-box p {
+        font-size: 12px;
+    }
+
+    .deal-box h3 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .home-product-image-box {
+        height: 155px;
+        min-height: 155px;
+    }
+
+    .home-product-info {
+        min-height: 255px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .home-product-name {
+        font-size: 14px;
+        line-height: 19px;
+    }
+
+    .home-product-description {
+        font-size: 10px;
+        line-height: 17px;
+    }
+
+    .home-product-price {
+        font-size: 12px;
+    }
+
+    .home-cart-button {
+        font-size: 9px;
+        padding: 0 3px;
+    }
+
+    .home-cart-button i {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (min-width: 576px) and (max-width: 991px) {
+
+    .home-product-card {
+        min-height: 515px;
+    }
+
+    .home-product-image-box {
+        height: 240px;
+        min-height: 240px;
+    }
+
+    .home-product-info {
+        height: 275px;
+        min-height: 275px;
+    }
+
+    .home-product-name {
+        font-size: 18px;
+    }
+
+    .home-product-price {
+        font-size: 17px;
+    }
+
+    .home-cart-button {
+        font-size: 11px;
+    }
+
+    .deal-box {
+        padding: 25px;
+    }
+
+    .deal-image {
+        height: 260px;
+    }
+
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1200px) {
+
+    .home-product-image-box {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .home-product-info {
+        height: 270px;
+    }
+
+}
+
+
+/* =========================================================
+   PREVENT HORIZONTAL OVERFLOW
+   ========================================================= */
+
+.home-product-card,
+.home-product-image-box,
+.home-product-info,
+.home-price-cart-row,
+.home-cart-form,
+.home-cart-button {
+    max-width: 100%;
+}
+
+</style>
+
+
+<div class="container py-5">
+
+
+    <!-- =====================================================
+         FEATURED PRODUCTS
+         ===================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h3 class="fw-bold mb-1">
+                Featured Products
+            </h3>
+
+            <p class="text-muted mb-0">
+                Our most popular products
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('customer.customer_dashboard') }}"
+            class="btn btn-outline-dark btn-sm"
+        >
+            View All
+        </a>
+
+    </div>
+
+
+    {% if products %}
+
+    <div class="row g-4 product-grid">
+
+        {% for product in products %}
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3 product-grid-item">
+
+            <div class="home-product-card">
+
+
+                <!-- PRODUCT IMAGE -->
+
+                <div class="home-product-image-box">
+
+                    <a
+                        href="{{ url_for('product.product_details', product_id=product.id) }}"
+                        class="w-100 h-100 d-flex align-items-center justify-content-center"
+                    >
+
+                        {% if product.images and product.images|length > 0 %}
+
+                        <img
+                            src="{{ url_for('static', filename='images/' + product.images[0].image) }}"
+                            class="home-product-image"
+                            alt="{{ product.name }}"
+                        >
+
+                        {% elif product.image %}
+
+                        <img
+                            src="{{ url_for('static', filename='images/' + product.image) }}"
+                            class="home-product-image"
+                            alt="{{ product.name }}"
+                        >
+
+                        {% else %}
+
+                        <div class="home-no-image">
+
+                            <i class="bi bi-image"></i>
+
+                            <span>
+                                No Image
+                            </span>
+
+                        </div>
+
+                        {% endif %}
+
+                    </a>
+
+
+                    <!-- WISHLIST -->
+
+                    <button
+                        type="button"
+                        class="home-wishlist-btn"
+                        title="Wishlist"
+                    >
+
+                        <i class="bi bi-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT INFORMATION -->
+
+                <div class="home-product-info">
+
+
+                    <!-- NAME -->
+
+                    <h3 class="home-product-name">
+                        {{ product.name }}
+                    </h3>
+
+
+                    <!-- CATEGORY -->
+
+                    {% if product.category %}
+
+                    <div class="home-product-category">
+                        {{ product.category.name }}
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- DESCRIPTION -->
+
+                    {% if product.description %}
+
+                    <p
+                        class="home-product-description"
+                        onclick="this.classList.toggle('show-full-description')"
+                        title="Click to read more"
+                    >
+                        {{ product.description }}
+                    </p>
+
+                    {% else %}
+
+                    <p class="home-product-description">
+                        No description available.
+                    </p>
+
+                    {% endif %}
+
+
+                    <!-- STOCK -->
+
+                    {% if product.stock > 0 %}
+
+                    <div class="home-stock">
+                        {{ product.stock }} items available
+                    </div>
+
+                    {% else %}
+
+                    <div class="home-stock home-out-stock">
+                        Out of stock
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- PRICE + CART -->
+
+                    <div class="home-price-cart-row">
+
+
+                        <div class="home-price-area">
+
+                            <span class="home-price-label">
+                                PRICE
+                            </span>
+
+                            <span class="home-product-price">
+                                Rs. {{ "%.2f"|format(product.price) }}
+                            </span>
+
+                        </div>
+
+
+                        {% if session.get("role") == "customer" %}
+
+
+                            {% if product.stock > 0 %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('customer.add_to_cart', product_id=product.id) }}"
+                                class="home-cart-form"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="home-cart-button"
+                                >
+
+                                    <i class="bi bi-cart-plus"></i>
+
+                                    <span>
+                                        Add to Cart
+                                    </span>
+
+                                </button>
+
+                            </form>
+
+                            {% else %}
+
+                            <button
+                                type="button"
+                                class="home-cart-button home-disabled-button"
+                                disabled
+                            >
+                                Out of stock
+                            </button>
+
+                            {% endif %}
+
+
+                        {% else %}
+
+
+                            {% if product.stock > 0 %}
+
+                            <a
+                                href="{{ url_for('auth.login') }}"
+                                class="home-cart-button"
+                            >
+
+                                <i class="bi bi-cart-plus"></i>
+
+                                <span>
+                                    Add to Cart
+                                </span>
+
+                            </a>
+
+                            {% else %}
+
+                            <button
+                                type="button"
+                                class="home-cart-button home-disabled-button"
+                                disabled
+                            >
+                                Out of stock
+                            </button>
+
+                            {% endif %}
+
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- VIEW DETAILS -->
+
+                    <a
+                        href="{{ url_for('product.product_details', product_id=product.id) }}"
+                        class="home-view-details"
+                    >
+
+                        <span>
+                            View Details
+                        </span>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    {% include "components/pagination.html" %}
+
+
+    {% else %}
+
+
+    <!-- NO PRODUCTS -->
+
+    <div class="text-center py-5">
+
+        <h4>
+            No products available
+        </h4>
+
+        <p class="text-muted">
+            Products will appear here when sellers or admin add them.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- =====================================================
+         NEW ARRIVALS
+         ===================================================== -->
+
+    {% if trending_products %}
+
+    <div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+
+        <div>
+
+            <h3 class="fw-bold mb-1">
+                New Arrivals
+            </h3>
+
+            <p class="text-muted mb-0">
+                Check out our latest products
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        {% for product in trending_products[:4] %}
+
+        <div class="col-6 col-sm-6 col-md-4 col-lg-3">
+
+            <div class="home-product-card">
+
+
+                <!-- IMAGE -->
+
+                <div class="home-product-image-box">
+
+                    <a
+                        href="{{ url_for('product.product_details', product_id=product.id) }}"
+                        class="w-100 h-100 d-flex align-items-center justify-content-center"
+                    >
+
+                        {% if product.images and product.images|length > 0 %}
+
+                        <img
+                            src="{{ url_for('static', filename='images/' + product.images[0].image) }}"
+                            class="home-product-image"
+                            alt="{{ product.name }}"
+                        >
+
+                        {% elif product.image %}
+
+                        <img
+                            src="{{ url_for('static', filename='images/' + product.image) }}"
+                            class="home-product-image"
+                            alt="{{ product.name }}"
+                        >
+
+                        {% else %}
+
+                        <div class="home-no-image">
+
+                            <i class="bi bi-image"></i>
+
+                            <span>
+                                No Image
+                            </span>
+
+                        </div>
+
+                        {% endif %}
+
+                    </a>
+
+
+                    <button
+                        type="button"
+                        class="home-wishlist-btn"
+                        title="Wishlist"
+                    >
+
+                        <i class="bi bi-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- INFORMATION -->
+
+                <div class="home-product-info">
+
+
+                    <h3 class="home-product-name">
+                        {{ product.name }}
+                    </h3>
+
+
+                    {% if product.category %}
+
+                    <div class="home-product-category">
+                        {{ product.category.name }}
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if product.description %}
+
+                    <p
+                        class="home-product-description"
+                        onclick="this.classList.toggle('show-full-description')"
+                        title="Click to read more"
+                    >
+                        {{ product.description }}
+                    </p>
+
+                    {% else %}
+
+                    <p class="home-product-description">
+                        No description available.
+                    </p>
+
+                    {% endif %}
+
+
+                    {% if product.stock > 0 %}
+
+                    <div class="home-stock">
+                        {{ product.stock }} items available
+                    </div>
+
+                    {% else %}
+
+                    <div class="home-stock home-out-stock">
+                        Out of stock
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="home-price-cart-row">
+
+
+                        <div class="home-price-area">
+
+                            <span class="home-price-label">
+                                PRICE
+                            </span>
+
+                            <span class="home-product-price">
+                                Rs. {{ "%.2f"|format(product.price) }}
+                            </span>
+
+                        </div>
+
+
+                        {% if session.get("role") == "customer" %}
+
+
+                            {% if product.stock > 0 %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('customer.add_to_cart', product_id=product.id) }}"
+                                class="home-cart-form"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="home-cart-button"
+                                >
+
+                                    <i class="bi bi-cart-plus"></i>
+
+                                    <span>
+                                        Add to Cart
+                                    </span>
+
+                                </button>
+
+                            </form>
+
+                            {% else %}
+
+                            <button
+                                type="button"
+                                class="home-cart-button home-disabled-button"
+                                disabled
+                            >
+                                Out of stock
+                            </button>
+
+                            {% endif %}
+
+
+                        {% else %}
+
+
+                            {% if product.stock > 0 %}
+
+                            <a
+                                href="{{ url_for('auth.login') }}"
+                                class="home-cart-button"
+                            >
+
+                                <i class="bi bi-cart-plus"></i>
+
+                                <span>
+                                    Add to Cart
+                                </span>
+
+                            </a>
+
+                            {% else %}
+
+                            <button
+                                type="button"
+                                class="home-cart-button home-disabled-button"
+                                disabled
+                            >
+                                Out of stock
+                            </button>
+
+                            {% endif %}
+
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <a
+                        href="{{ url_for('product.product_details', product_id=product.id) }}"
+                        class="home-view-details"
+                    >
+
+                        <span>
+                            View Details
+                        </span>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- =====================================================
+         DEAL OF THE DAY
+         ===================================================== -->
+
+    {% if products %}
+
+    {% set deal = products[0] %}
+
+    <div class="deal-box mt-5">
+
+        <div class="row align-items-center">
+
+
+            <!-- DEAL IMAGE -->
+
+            <div class="col-12 col-md-6 text-center">
+
+                {% if deal.images and deal.images|length > 0 %}
+
+                <img
+                    src="{{ url_for('static', filename='images/' + deal.images[0].image) }}"
+                    class="deal-image"
+                    alt="{{ deal.name }}"
+                >
+
+                {% elif deal.image %}
+
+                <img
+                    src="{{ url_for('static', filename='images/' + deal.image) }}"
+                    class="deal-image"
+                    alt="{{ deal.name }}"
+                >
+
+                {% else %}
+
+                <div class="py-5">
+                    No Image
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DEAL INFORMATION -->
+
+            <div class="col-12 col-md-6 mt-4 mt-md-0">
+
+                <small class="text-uppercase fw-bold text-muted">
+                    Deal Of The Day
+                </small>
+
+                <h2 class="fw-bold mt-2">
+                    {{ deal.name }}
+                </h2>
+
+                <p class="text-muted">
+                    {{ deal.description }}
+                </p>
+
+                <h3 class="product-price">
+                    Rs. {{ "%.2f"|format(deal.price) }}
+                </h3>
+
+                <p>
+
+                    Only
+
+                    <strong>
+                        {{ deal.stock }}
+                    </strong>
+
+                    items available
+
+                </p>
+
+                <a
+                    href="{{ url_for('product.product_details', product_id=deal.id) }}"
+                    class="btn btn-dark"
+                >
+                    Shop Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+{% endblock %}

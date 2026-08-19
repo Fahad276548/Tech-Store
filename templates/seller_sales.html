@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sales - TechStore</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f5f5;
+            color: #111;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111;
+            color: white;
+            padding: 25px 15px;
+            z-index: 1000;
+        }
+
+        .brand {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+        }
+
+        .seller-label {
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+            margin-top: -25px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ccc;
+            text-decoration: none;
+            padding: 12px 15px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: white;
+            color: #111;
+        }
+
+        .sidebar-menu i {
+            font-size: 17px;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 15px;
+            right: 15px;
+        }
+
+        .logout a {
+            border: 1px solid #444;
+            color: white;
+        }
+
+        .logout a:hover {
+            background: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .top-navbar {
+            background: white;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .seller-account {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .seller-account-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .dashboard-body {
+            padding: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            padding: 22px;
+            height: 100%;
+        }
+
+        .summary-icon {
+            width: 45px;
+            height: 45px;
+            background: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .summary-icon i {
+            font-size: 20px;
+        }
+
+        .summary-title {
+            color: #777;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .summary-number {
+            font-size: 25px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .summary-small {
+            font-size: 11px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            margin-top: 25px;
+        }
+
+        .section-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-header h5 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .filter-box {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 0;
+            font-size: 13px;
+            padding: 9px 12px;
+        }
+
+        .table {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .table th {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #777;
+            font-weight: 600;
+            padding: 15px;
+            white-space: nowrap;
+        }
+
+        .table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .status {
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-completed {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .empty-box {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .empty-box i {
+            font-size: 45px;
+            color: #aaa;
+        }
+
+        .empty-box p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .btn-dark {
+            border-radius: 0;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 16px;
+        }
+
+        @media (max-width: 991px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main-content {
+                margin-left: 210px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .dashboard-body {
+                padding: 20px 15px;
+            }
+
+            .top-navbar {
+                padding: 15px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            TECHSTORE
+        </div>
+
+        <div class="seller-label">
+            SELLER PORTAL
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="{{ url_for('seller.seller_dashboard') }}">
+                    <i class="bi bi-grid-1x2"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('seller.seller_products') }}">
+                    <i class="bi bi-box-seam"></i>
+                    My Products
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('seller.seller_orders') }}">
+                    <i class="bi bi-cart-check"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="bi bi-people"></i>
+                    Customers
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('seller.seller_sales') }}" class="active">
+                    <i class="bi bi-bar-chart"></i>
+                    Sales
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="bi bi-boxes"></i>
+                    Stock
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="bi bi-shop"></i>
+                    My Shop
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="logout">
+
+            <a href="{{ url_for('seller.seller_dashboard') }}">
+                Dashboard
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <div class="main-content">
+
+        <div class="top-navbar">
+
+            <h1 class="page-title">
+                Sales
+            </h1>
+
+            <div class="seller-account">
+
+                <div class="seller-account-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <span>
+                    {{ session.get('user_name', 'Seller') }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-body">
+
+            <div class="mb-4">
+
+                <h4 class="fw-bold mb-1">
+                    Sales Overview
+                </h4>
+
+                <p class="text-muted mb-0" style="font-size:13px;">
+                    Track your store sales and order performance.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <div class="col-6 col-xl-3">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+
+                        <div class="summary-title">
+                            Total Sales
+                        </div>
+
+                        <div class="summary-number">
+                            Rs. {{ total_sales|default(0) }}
+                        </div>
+
+                        <div class="summary-small">
+                            All completed sales
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-xl-3">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-cart-check"></i>
+                        </div>
+
+                        <div class="summary-title">
+                            Total Orders
+                        </div>
+
+                        <div class="summary-number">
+                            {{ total_orders|default(0) }}
+                        </div>
+
+                        <div class="summary-small">
+                            Orders received
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-xl-3">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <div class="summary-title">
+                            Items Sold
+                        </div>
+
+                        <div class="summary-number">
+                            {{ total_items|default(0) }}
+                        </div>
+
+                        <div class="summary-small">
+                            Products sold
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-xl-3">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                        <div class="summary-title">
+                            Average Order
+                        </div>
+
+                        <div class="summary-number">
+                            Rs. {{ average_order|default(0) }}
+                        </div>
+
+                        <div class="summary-small">
+                            Average order value
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="section-card">
+
+
+                <div class="section-header">
+
+                    <h5>
+                        Sales History
+                    </h5>
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+
+                            <label class="form-label" style="font-size:12px;">
+                                Search Order
+                            </label>
+
+                            <input type="text" class="form-control" id="searchOrder" placeholder="Order number...">
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                            <label class="form-label" style="font-size:12px;">
+                                Status
+                            </label>
+
+                            <select class="form-select" id="statusFilter">
+
+                                <option value="">
+                                    All Status
+                                </option>
+
+                                <option value="Completed">
+                                    Completed
+                                </option>
+
+                                <option value="Pending">
+                                    Pending
+                                </option>
+
+                                <option value="Cancelled">
+                                    Cancelled
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="col-md-2 d-flex align-items-end">
+
+                            <button type="button" class="btn btn-dark w-100" onclick="filterSales()">
+                                <i class="bi bi-search"></i>
+                                Search
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% if sales %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Order #
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Items
+                                </th>
+
+                                <th>
+                                    Payment
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="salesTable">
+
+                            {% for sale in sales %}
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        {{ sale.order_number }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {% if sale.created_at %}
+                                    {{ sale.created_at.strftime('%d %b %Y') }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {{ sale.customer.name if sale.customer else 'Customer' }}
+                                </td>
+
+                                <td>
+                                    {% if sale.items %}
+                                    {{ sale.items|length }}
+                                    {% else %}
+                                    0
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {{ sale.payment_method }}
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        Rs. {{ sale.total_amount }}
+                                    </strong>
+                                </td>
+
+                                <td>
+
+                                    {% if sale.status == 'Completed' %}
+
+                                    <span class="status status-completed">
+                                        Completed
+                                    </span>
+
+                                    {% elif sale.status == 'Cancelled' %}
+
+                                    <span class="status status-cancelled">
+                                        Cancelled
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="status status-pending">
+                                        {{ sale.status }}
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-box">
+
+                    <i class="bi bi-bar-chart"></i>
+
+                    <p>
+                        No sales available yet.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function filterSales() {
+
+            const search =
+                document
+                    .getElementById("searchOrder")
+                    .value
+                    .toLowerCase();
+
+            const status =
+                document
+                    .getElementById("statusFilter")
+                    .value
+                    .toLowerCase();
+
+            const rows =
+                document.querySelectorAll("#salesTable tr");
+
+            rows.forEach(function (row) {
+
+                const order =
+                    row.children[0]
+                        ?.innerText
+                        .toLowerCase();
+
+                const rowStatus =
+                    row.children[6]
+                        ?.innerText
+                        .toLowerCase();
+
+                const searchMatch =
+                    !search ||
+                    order.includes(search);
+
+                const statusMatch =
+                    !status ||
+                    rowStatus.includes(status);
+
+                row.style.display =
+                    searchMatch && statusMatch
+                        ? ""
+                        : "none";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

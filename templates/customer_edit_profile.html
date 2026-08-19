@@ -1,0 +1,296 @@
+{% block content %}
+
+<style>
+    .edit-profile-page {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 55px 20px 70px;
+    }
+
+    .edit-profile-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .edit-profile-icon {
+        width: 82px;
+        height: 82px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dc3545, #a71d2a);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 12px 30px rgba(220, 53, 69, 0.23);
+    }
+
+    .edit-profile-header h2 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--ink, #222);
+    }
+
+    .edit-profile-header p {
+        margin: 8px 0 0;
+        color: var(--ink-soft, #777);
+        font-size: 15px;
+    }
+
+    .edit-profile-card {
+        background: #fff;
+        border: 1px solid #eeeeee;
+        border-radius: 18px;
+        padding: 35px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
+    }
+
+    .edit-card-title {
+        margin-bottom: 28px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .edit-card-title h4 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ink, #222);
+    }
+
+    .edit-card-title p {
+        margin: 6px 0 0;
+        color: var(--ink-soft, #777);
+        font-size: 13px;
+    }
+
+    .edit-field {
+        margin-bottom: 22px;
+    }
+
+    .edit-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .edit-field label i {
+        color: #dc3545;
+        margin-right: 5px;
+    }
+
+    .edit-field .form-control {
+        min-height: 48px;
+        padding: 11px 14px;
+        border: 1px solid #dddddd;
+        border-radius: 9px;
+        color: #222;
+        background: #fff;
+        font-size: 14px;
+        transition: all 0.25s ease;
+    }
+
+    .edit-field .form-control:focus {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.10);
+    }
+
+    .edit-field .form-control:hover {
+        border-color: #c8c8c8;
+    }
+
+    .edit-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #eeeeee;
+    }
+
+    .edit-actions .btn {
+        min-height: 46px;
+        padding: 10px 24px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+    .edit-actions .btn-danger {
+        background: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .edit-actions .btn-danger:hover {
+        background: #bb2d3b;
+        border-color: #bb2d3b;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(220, 53, 69, 0.20);
+    }
+
+    .edit-actions .btn-outline-dark:hover {
+        transform: translateY(-2px);
+    }
+
+    .edit-error {
+        border-radius: 10px;
+        margin-bottom: 22px;
+        padding: 13px 16px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 767px) {
+        .edit-profile-page {
+            padding: 35px 15px 50px;
+        }
+
+        .edit-profile-card {
+            padding: 25px 20px;
+            border-radius: 15px;
+        }
+
+        .edit-profile-header h2 {
+            font-size: 25px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .edit-profile-card {
+            padding: 22px 17px;
+        }
+
+        .edit-actions {
+            flex-direction: column;
+        }
+
+        .edit-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="edit-profile-page">
+
+    <div class="edit-profile-header">
+
+        <div class="edit-profile-icon">
+            <i class="bi bi-person-gear"></i>
+        </div>
+
+        <h2>Edit Profile</h2>
+
+        <p>Update your personal information and account details</p>
+
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger edit-error">
+            <i class="bi bi-exclamation-circle me-1"></i>
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <div class="edit-profile-card">
+
+        <div class="edit-card-title">
+            <h4>Personal Information</h4>
+            <p>Keep your account information up to date</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('customer.edit_profile') }}">
+
+            <div class="edit-field">
+                <label for="name">
+                    <i class="bi bi-person"></i>
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="form-control"
+                    value="{{ user.name }}"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <div class="edit-field">
+                <label for="email">
+                    <i class="bi bi-envelope"></i>
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    value="{{ user.email }}"
+                    placeholder="Enter your email address"
+                    required
+                >
+            </div>
+
+            <div class="edit-field">
+                <label for="contact">
+                    <i class="bi bi-telephone"></i>
+                    Contact Number
+                </label>
+
+                <input
+                    type="text"
+                    id="contact"
+                    name="contact"
+                    class="form-control"
+                    value="{{ user.contact }}"
+                    placeholder="Enter your contact number"
+                    required
+                >
+            </div>
+
+            <div class="edit-field">
+                <label for="dob">
+                    <i class="bi bi-calendar3"></i>
+                    Date of Birth
+                </label>
+
+                <input
+                    type="date"
+                    id="dob"
+                    name="dob"
+                    class="form-control"
+                    value="{{ user.dob.strftime('%Y-%m-%d') if user.dob else '' }}"
+                    required
+                >
+            </div>
+
+            <div class="edit-actions">
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-check2-circle me-1"></i>
+                    Save Changes
+                </button>
+
+                <a
+                    href="{{ url_for('customer.profile') }}"
+                    class="btn btn-outline-dark"
+                >
+                    <i class="bi bi-x-circle me-1"></i>
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

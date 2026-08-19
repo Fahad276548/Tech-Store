@@ -1,0 +1,886 @@
+
+
+{% block hero %}
+{% endblock %}
+
+
+{% block content %}
+
+<style>
+
+    body {
+        background: #f7f7f7;
+    }
+
+    .cart-page {
+        min-height: 75vh;
+        padding: 50px 0 70px;
+    }
+    .cart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 35px;
+    }
+
+    .cart-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+    .cart-header p {
+        color: #777;
+        margin: 5px 0 0;
+        font-size: 14px;
+    }
+
+
+    .cart-item {
+        background: #ffffff;
+        border: 1px solid #e8e8e8;
+        padding: 20px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+    }
+
+
+    .cart-product-image {
+        width: 130px;
+        height: 130px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+
+    .cart-product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+
+    .cart-product-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+
+    .cart-product-name {
+        font-size: 17px;
+        font-weight: 600;
+        color: #111;
+        margin-bottom: 8px;
+    }
+
+
+    .cart-product-price {
+        font-size: 14px;
+        color: #777;
+        margin-bottom: 18px;
+    }
+
+
+    .cart-product-price strong {
+        color: #111;
+        font-size: 16px;
+    }
+
+
+
+    .quantity-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+
+    .quantity-label {
+        font-size: 13px;
+        color: #777;
+        margin-right: 5px;
+    }
+
+
+    .quantity-box {
+        display: flex;
+        align-items: center;
+        border: 1px solid #dcdcdc;
+        height: 38px;
+    }
+
+
+    .quantity-box form {
+        margin: 0;
+    }
+
+
+    .quantity-btn {
+        width: 38px;
+        height: 36px;
+        border: none;
+        background: #ffffff;
+        font-size: 19px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+
+    .quantity-btn:hover {
+        background: #111;
+        color: #ffffff;
+    }
+
+
+    .quantity-number {
+        width: 42px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+
+    .cart-item-right {
+        text-align: right;
+        min-width: 140px;
+    }
+
+
+    .subtotal-label {
+        color: #888;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 5px;
+    }
+
+
+    .subtotal-price {
+        font-size: 17px;
+        font-weight: 700;
+        color: #111;
+        margin-bottom: 15px;
+    }
+
+
+
+    .remove-form {
+        margin: 0;
+    }
+
+
+    .remove-btn {
+        border: none;
+        background: transparent;
+        color: #d0202a;
+        font-size: 12px;
+        cursor: pointer;
+        padding: 0;
+    }
+
+
+    .remove-btn:hover {
+        text-decoration: underline;
+    }
+
+
+
+    .order-summary {
+        background: #ffffff;
+        border: 1px solid #e8e8e8;
+        padding: 25px;
+        position: sticky;
+        top: 20px;
+    }
+
+
+    .order-summary h3 {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 22px;
+    }
+
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        font-size: 13px;
+        color: #666;
+    }
+
+
+    .summary-row strong {
+        color: #111;
+        font-weight: 600;
+    }
+
+
+    .summary-divider {
+        border-top: 1px solid #e5e5e5;
+        margin: 20px 0;
+    }
+
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+    }
+
+
+    .summary-total span:first-child {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+
+    .summary-total span:last-child {
+        font-size: 21px;
+        font-weight: 700;
+        color: #d0202a;
+    }
+
+
+
+    .checkout-btn {
+        width: 100%;
+        display: block;
+        background: #111111;
+        color: #ffffff;
+        border: none;
+        padding: 13px 20px;
+        text-align: center;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        transition: 0.2s;
+    }
+
+
+    .checkout-btn:hover {
+        background: #d0202a;
+        color: #ffffff;
+    }
+
+
+
+    .continue-shopping {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #111;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 18px;
+    }
+
+
+    .continue-shopping:hover {
+        color: #d0202a;
+    }
+
+
+    .cart-bottom-links {
+        margin-top: 25px;
+        display: flex;
+        gap: 20px;
+    }
+
+
+    .cart-bottom-links a {
+        color: #555;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+
+    .cart-bottom-links a:hover {
+        color: #d0202a;
+    }
+
+
+    .empty-cart {
+        background: #ffffff;
+        border: 1px solid #e8e8e8;
+        text-align: center;
+        padding: 80px 20px;
+    }
+
+
+    .empty-cart-icon {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 20px;
+        background: #f3f3f3;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    .empty-cart-icon i {
+        font-size: 30px;
+        color: #555;
+    }
+
+
+    .empty-cart h2 {
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+
+    .empty-cart p {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+
+    .shop-now-btn {
+        display: inline-block;
+        background: #111;
+        color: #fff;
+        text-decoration: none;
+        padding: 12px 25px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+
+    .shop-now-btn:hover {
+        background: #d0202a;
+        color: #fff;
+    }
+
+
+
+    @media (max-width: 991px) {
+
+        .cart-item {
+            align-items: flex-start;
+        }
+
+        .cart-item-right {
+            min-width: 120px;
+        }
+
+    }
+
+
+    @media (max-width: 767px) {
+
+        .cart-page {
+            padding: 30px 0 50px;
+        }
+
+
+        .cart-header {
+            margin-bottom: 25px;
+        }
+
+
+        .cart-header h1 {
+            font-size: 26px;
+        }
+
+
+        .cart-item {
+            padding: 15px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+
+        .cart-product-image {
+            width: 100px;
+            height: 100px;
+        }
+
+
+        .cart-product-info {
+            width: calc(100% - 115px);
+            flex: none;
+        }
+
+
+        .cart-item-right {
+            width: 100%;
+            min-width: 0;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+
+        .quantity-area {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+
+        .order-summary {
+            margin-top: 20px;
+            position: static;
+        }
+
+    }
+
+
+    @media (max-width: 450px) {
+
+        .cart-product-name {
+            font-size: 14px;
+        }
+
+
+        .cart-product-price {
+            font-size: 12px;
+        }
+
+
+        .cart-product-image {
+            width: 85px;
+            height: 85px;
+        }
+
+
+        .cart-product-info {
+            width: calc(100% - 100px);
+        }
+
+    }
+
+</style>
+
+
+<div class="cart-page">
+
+    <div class="container">
+
+
+        <div class="cart-header">
+
+            <div>
+
+                <h1>
+                    My Cart
+                </h1>
+
+                {% if cart_items %}
+
+                    <p>
+                        {{ cart_count }} item{% if cart_count != 1 %}s{% endif %} in your cart
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        Your shopping cart
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        {% if cart_items %}
+
+        <div class="row g-4">
+
+
+            <div class="col-lg-8">
+
+                {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <!-- PRODUCT IMAGE -->
+
+                    <div class="cart-product-image">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ url_for(
+                                    'static',
+                                    filename='images/' + item.image
+                                ) }}"
+                                alt="{{ item.name }}"
+                            >
+
+                        {% else %}
+
+                            <i class="bi bi-image text-muted fs-2"></i>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PRODUCT INFORMATION -->
+
+                    <div class="cart-product-info">
+
+                        <div class="cart-product-name">
+
+                            {{ item.name }}
+
+                        </div>
+
+
+                        <div class="cart-product-price">
+
+                            Price:
+
+                            <strong>
+                                Rs. {{ "{:,.0f}".format(item.price) }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="quantity-area">
+
+                            <span class="quantity-label">
+                                Quantity
+                            </span>
+
+
+                            <div class="quantity-box">
+
+
+                                <form
+                                    action="{{ url_for(
+                                        'customer.decrease_quantity',
+                                        product_id=item.product_id
+                                    ) }}"
+                                    method="POST"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="quantity-btn"
+                                    >
+                                        −
+                                    </button>
+
+                                </form>
+
+
+
+                                <span class="quantity-number">
+
+                                    {{ item.quantity }}
+
+                                </span>
+
+
+                                <form
+                                    action="{{ url_for(
+                                        'customer.increase_quantity',
+                                        product_id=item.product_id
+                                    ) }}"
+                                    method="POST"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="quantity-btn"
+                                    >
+                                        +
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="cart-item-right">
+
+                        <div>
+
+                            <div class="subtotal-label">
+                                Subtotal
+                            </div>
+
+                            <div class="subtotal-price">
+
+                                Rs.
+                                {{ "{:,.0f}".format(
+                                    item.price * item.quantity
+                                ) }}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <form
+                            class="remove-form"
+                            action="{{ url_for(
+                                'customer.remove_from_cart',
+                                product_id=item.product_id
+                            ) }}"
+                            method="POST"
+                        >
+
+                            <button
+                                type="submit"
+                                class="remove-btn"
+                            >
+
+                                <i class="bi bi-trash3"></i>
+
+                                Remove
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+
+
+                <a
+                    href="{{ url_for(
+                        'customer.customer_dashboard'
+                    ) }}"
+                    class="continue-shopping"
+                >
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Continue Shopping
+
+                </a>
+
+
+
+                <div class="cart-bottom-links">
+
+                    <a
+                        href="{{ url_for(
+                            'order.my_orders'
+                        ) }}"
+                    >
+
+                        <i class="bi bi-box-seam"></i>
+
+                        My Orders
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for(
+                            'logout'
+                        ) }}"
+                    >
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="col-lg-4">
+
+                <div class="order-summary">
+
+                    <h3>
+                        Order Summary
+                    </h3>
+
+
+                    <!-- ITEMS -->
+
+                    <div class="summary-row">
+
+                        <span>
+                            Items
+                        </span>
+
+                        <strong>
+                            {{ cart_count }}
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Subtotal
+                        </span>
+
+                        <strong>
+                            Rs. {{ "{:,.0f}".format(total) }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- SHIPPING -->
+
+                    <div class="summary-row">
+
+                        <span>
+                            Shipping
+                        </span>
+
+                        <strong>
+                            FREE
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-divider"></div>
+
+
+
+                    <div class="summary-total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <span>
+                            Rs. {{ "{:,.0f}".format(total) }}
+                        </span>
+
+                    </div>
+
+
+
+                    <a
+                        href="{{ url_for(
+                            'customer.checkout'
+                        ) }}"
+                        class="checkout-btn"
+                    >
+
+                        Proceed to Checkout
+
+                        <i class="bi bi-arrow-right ms-1"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-cart">
+
+            <div class="empty-cart-icon">
+
+                <i class="bi bi-cart3"></i>
+
+            </div>
+
+
+            <h2>
+                Your Cart is Empty
+            </h2>
+
+
+            <p>
+                Looks like you haven't added anything to your cart yet.
+            </p>
+
+
+            <a
+                href="{{ url_for(
+                    'customer.customer_dashboard'
+                ) }}"
+                class="shop-now-btn"
+            >
+
+                Start Shopping
+
+            </a>
+
+
+            <div class="cart-bottom-links justify-content-center">
+
+                <a
+                    href="{{ url_for(
+                        'order.my_orders'
+                    ) }}"
+                >
+
+                    <i class="bi bi-box-seam"></i>
+
+                    My Orders
+
+                </a>
+
+
+                <a
+                    href="{{ url_for(
+                        'logout'
+                    ) }}"
+                >
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

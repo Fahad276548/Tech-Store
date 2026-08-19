@@ -1,0 +1,446 @@
+{% extends "admin_base.html" %}
+
+
+{% block title %}
+Manage Customers
+{% endblock %}
+
+
+{% block content %}
+
+<style>
+
+    .customers-page {
+        background: #f5f6f8;
+        min-height: 100vh;
+        padding: 35px 0 60px;
+    }
+
+    .customers-header {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 14px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .customers-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .customers-header p {
+        margin-bottom: 0;
+        color: #777;
+    }
+
+    .customer-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .customer-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .customer-table th {
+        background: #f8f9fa;
+        padding: 15px;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #666;
+        border-bottom: 1px solid #e5e5e5;
+        white-space: nowrap;
+    }
+
+    .customer-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eeeeee;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    .customer-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .customer-name {
+        font-weight: 700;
+        color: #111;
+    }
+
+    .customer-email {
+        color: #777;
+        font-size: 13px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .status-active {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .status-blocked {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .empty-customers {
+        text-align: center;
+        padding: 70px 20px;
+    }
+
+    .empty-customers i {
+        font-size: 55px;
+        color: #aaa;
+    }
+
+    @media (max-width: 768px) {
+
+        .customers-page {
+            padding: 20px 0 40px;
+        }
+
+        .customer-card {
+            overflow-x: auto;
+        }
+
+        .customer-table {
+            min-width: 900px;
+        }
+
+        .customers-header h1 {
+            font-size: 23px;
+        }
+    }
+
+</style>
+
+
+<div class="customers-page">
+
+    <div class="container">
+
+
+        <!-- ========================================= -->
+        <!-- HEADER -->
+        <!-- ========================================= -->
+
+        <div class="customers-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <h1>
+                        Manage Customers
+                    </h1>
+
+                    <p>
+                        View, block, unblock or delete your store customers.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <a
+                        href="{{ url_for('admin.admin_dashboard') }}"
+                        class="btn btn-dark"
+                    >
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- CUSTOMER TABLE -->
+        <!-- ========================================= -->
+
+        <div class="customer-card">
+
+            {% if customers %}
+
+            <div class="table-responsive">
+
+                <table class="customer-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Contact
+                            </th>
+
+                            <th>
+                                City
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Orders
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for customer in customers %}
+
+                        <tr>
+
+
+                            <!-- ID -->
+
+                            <td>
+
+                                #{{ customer.id }}
+
+                            </td>
+
+
+                            <!-- CUSTOMER -->
+
+                            <td>
+
+                                <div class="customer-name">
+
+                                    {{ customer.name }}
+
+                                </div>
+
+                                <div class="customer-email">
+
+                                    {{ customer.email }}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- CONTACT -->
+
+                            <td>
+
+                                {{ customer.contact }}
+
+                            </td>
+
+
+                            <!-- CITY -->
+
+                            <td>
+
+                                —
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if customer.is_blocked %}
+
+                                    <span class="status-badge status-blocked">
+
+                                        <i class="bi bi-lock-fill"></i>
+
+                                        Blocked
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge status-active">
+
+                                        <i class="bi bi-check-circle-fill"></i>
+
+                                        Active
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ORDERS -->
+
+                            <td>
+
+                                {{ customer.orders|length }}
+
+                            </td>
+
+
+                            <!-- ACTIONS -->
+
+                            <td>
+
+                                <div class="action-buttons">
+
+
+                                    <!-- BLOCK / UNBLOCK -->
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'admin.toggle_customer_block',
+                                            customer_id=customer.id
+                                        ) }}"
+                                    >
+
+                                        {% if customer.is_blocked %}
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-sm btn-success"
+                                            >
+
+                                                <i class="bi bi-unlock"></i>
+
+                                                Unblock
+
+                                            </button>
+
+                                        {% else %}
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-sm btn-warning"
+                                                onclick="return confirm('Are you sure you want to block this customer?')"
+                                            >
+
+                                                <i class="bi bi-lock"></i>
+
+                                                Block
+
+                                            </button>
+
+                                        {% endif %}
+
+                                    </form>
+
+
+                                    <!-- DELETE -->
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'admin.delete_customer',
+                                            customer_id=customer.id
+                                        ) }}"
+                                        onsubmit="return confirm('Are you sure you want to permanently delete this customer and their orders?')"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-sm btn-danger"
+                                        >
+
+                                            <i class="bi bi-trash"></i>
+
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+
+
+                                </div>
+
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- ========================================= -->
+            <!-- NO CUSTOMERS -->
+            <!-- ========================================= -->
+
+            <div class="empty-customers">
+
+                <i class="bi bi-people"></i>
+
+                <h4 class="mt-3">
+                    No Customers Found
+                </h4>
+
+                <p class="text-muted">
+                    There are currently no registered customers.
+                </p>
+
+            </div>
+
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

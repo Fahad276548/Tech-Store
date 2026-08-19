@@ -1,0 +1,1635 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .admin-page {
+        background: #f5f6f8;
+        min-height: 100vh;
+        padding: 35px 0 60px;
+    }
+
+    .admin-header {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid #e5e5e5;
+    }
+
+    .admin-header h1 {
+        font-size: 28px;
+        margin-bottom: 5px;
+    }
+
+    .admin-role {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #f1f1f1;
+        color: #333;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 20px;
+        height: 100%;
+        transition: 0.2s;
+        cursor: pointer;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        border-color: #cfcfcf;
+    }
+
+    .stat-card.active-card {
+        border: 2px solid #111;
+    }
+
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        background: #f1f1f1;
+        margin-bottom: 15px;
+    }
+
+    .stat-title {
+        color: #777;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .stat-number {
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .dashboard-section {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 25px;
+    }
+
+    .dashboard-section h4 {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .orders-table th {
+        background: #f7f7f7;
+        font-size: 12px;
+        text-transform: uppercase;
+        padding: 13px;
+        border-bottom: 1px solid #e5e5e5;
+        white-space: nowrap;
+    }
+
+    .orders-table td {
+        padding: 14px 13px;
+        border-bottom: 1px solid #eeeeee;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .orders-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .order-number {
+        font-weight: 700;
+        color: #111;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-confirmed {
+        background: #cff4fc;
+        color: #055160;
+    }
+
+    .status-shipped {
+        background: #cfe2ff;
+        color: #084298;
+    }
+
+    .status-delivered {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .status-cancelled {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .order-items {
+        max-width: 220px;
+    }
+
+    .product-management-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .status-form {
+        min-width: 130px;
+    }
+
+    .status-form select {
+        font-size: 12px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+
+    .filter-buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .filter-buttons a {
+        text-decoration: none;
+    }
+
+    .pagination {
+        margin-bottom: 0;
+    }
+
+    .pagination .page-link {
+        color: #111;
+    }
+
+    .pagination .active .page-link {
+        background: #111;
+        border-color: #111;
+        color: #fff;
+    }
+
+    .section-anchor {
+        scroll-margin-top: 90px;
+    }
+
+    /* =========================================
+       SELLER MANAGEMENT
+    ========================================= */
+
+    .seller-management-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 25px;
+    }
+
+    .seller-management-card h4 {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .seller-management-card p {
+        font-size: 13px;
+        color: #777;
+    }
+
+    .seller-stat-box {
+        background: #f7f7f7;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .seller-stat-box i {
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+
+    .seller-stat-number {
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .seller-stat-label {
+        font-size: 12px;
+        color: #777;
+        margin-top: 3px;
+    }
+
+    @media (max-width: 768px) {
+
+        .admin-page {
+            padding: 20px 0 40px;
+        }
+
+        .admin-header h1 {
+            font-size: 23px;
+        }
+
+        .orders-table {
+            min-width: 1000px;
+        }
+
+        .dashboard-section {
+            overflow-x: auto;
+        }
+
+        .product-management-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .seller-management-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+
+<div class="admin-page">
+
+    <div class="container">
+
+
+        <!-- =========================================
+             ADMIN HEADER
+        ========================================== -->
+
+        <div class="admin-header">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <h1 class="fw-bold">
+                        Admin Dashboard
+                    </h1>
+
+                    <p class="text-muted mb-0">
+                        Welcome back, {{ user_name }}
+                    </p>
+
+                    {% if is_super_admin %}
+
+                    <span class="admin-role">
+                        <i class="bi bi-shield-check"></i>
+                        Super Admin
+                    </span>
+
+                    {% else %}
+
+                    <span class="admin-role">
+                        <i class="bi bi-person-badge"></i>
+                        Admin
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    <a href="{{ url_for('admin.admin_logout') }}"
+                       class="btn btn-outline-danger">
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+             DASHBOARD STAT CARDS
+        ========================================== -->
+
+        <div class="row g-4">
+
+
+            {% if permissions.orders %}
+
+            <!-- TOTAL ORDERS -->
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openOrders('all')">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-bag-check"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Total Orders
+                    </div>
+
+                    <div class="stat-number">
+                        {{ total_orders }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENDING ORDERS -->
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openOrders('Pending')">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Pending Orders
+                    </div>
+
+                    <div class="stat-number">
+                        {{ pending_orders }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SHIPPED ORDERS -->
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openOrders('Shipped')">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-truck"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Shipped Orders
+                    </div>
+
+                    <div class="stat-number">
+                        {{ shipped_orders }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DELIVERED ORDERS -->
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openOrders('Delivered')">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Delivered Orders
+                    </div>
+
+                    <div class="stat-number">
+                        {{ delivered_orders }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+
+            {% if permissions.customers %}
+
+            <!-- CUSTOMERS -->
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openCustomerManagement()">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Customers
+                    </div>
+
+                    <div class="stat-number">
+                        {{ total_customers }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+
+            {% if permissions.orders %}
+
+            <!-- TOTAL SALES -->
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openOrders('all')">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-currency-rupee"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Total Sales
+                    </div>
+
+                    <div class="stat-number">
+                        Rs. {{ "%.0f"|format(total_sales) }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CANCELLED ORDERS -->
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openOrders('Cancelled')">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Cancelled Orders
+                    </div>
+
+                    <div class="stat-number">
+                        {{ cancelled_orders }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+
+            {% if permissions.products %}
+
+            <!-- PRODUCTS -->
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openProductManagement()">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Products
+                    </div>
+
+                    <div class="stat-number">
+                        {{ products|length }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- =========================================
+                 SELLERS STAT CARD
+            ========================================== -->
+
+            {% if is_super_admin %}
+
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card"
+                     onclick="openSellerManagement()">
+
+                    <div class="stat-icon">
+                        <i class="bi bi-shop"></i>
+                    </div>
+
+                    <div class="stat-title">
+                        Sellers
+                    </div>
+
+                    <div class="stat-number">
+                        {{ total_sellers }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        <!-- =========================================
+             ORDERS SECTION
+        ========================================== -->
+
+        {% if permissions.orders %}
+
+        <div class="dashboard-section section-anchor"
+             id="orders-section">
+
+
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+                <h4 class="mb-0">
+                    Orders
+                </h4>
+
+                <span class="text-muted small">
+                    10 Orders Per Page
+                </span>
+
+            </div>
+
+
+            <div class="filter-buttons">
+
+
+                <a href="{{ url_for('admin.admin_dashboard', page=1) }}"
+                   class="btn btn-sm btn-dark"
+                   onclick="setOrderFilter('all')">
+
+                    All Orders
+
+                </a>
+
+
+                <button type="button"
+                        class="btn btn-sm btn-outline-warning"
+                        onclick="filterOrders('Pending')">
+
+                    Pending
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-sm btn-outline-info"
+                        onclick="filterOrders('Confirmed')">
+
+                    Confirmed
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-sm btn-outline-primary"
+                        onclick="filterOrders('Shipped')">
+
+                    Shipped
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-sm btn-outline-success"
+                        onclick="filterOrders('Delivered')">
+
+                    Delivered
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-sm btn-outline-danger"
+                        onclick="filterOrders('Cancelled')">
+
+                    Cancelled
+
+                </button>
+
+
+            </div>
+
+
+
+            {% if recent_orders and recent_orders.items %}
+
+            <div class="table-responsive">
+
+                <table class="orders-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Order ID
+                            </th>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Items
+                            </th>
+
+                            <th>
+                                Total
+                            </th>
+
+                            <th>
+                                Payment
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for order in recent_orders.items %}
+
+                        <tr data-status="{{ order.status }}">
+
+
+                            <td>
+
+                                <span class="order-number">
+                                    {{ order.order_number }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                {% if order.customer %}
+
+                                <strong>
+                                    {{ order.customer.name }}
+                                </strong>
+
+                                <br>
+
+                                <small class="text-muted">
+                                    {{ order.customer.email }}
+                                </small>
+
+                                {% else %}
+
+                                <span class="text-muted">
+                                    Customer unavailable
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="order-items">
+
+                                    {% for item in order.items %}
+
+                                    <div>
+                                        {{ item.product.name }}
+                                        × {{ item.quantity }}
+                                    </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    Rs. {{ "%.2f"|format(order.total_amount) }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+                                {{ order.payment_method }}
+                            </td>
+
+
+                            <td>
+
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'admin.update_order_status',
+                                          order_id=order.id
+                                      ) }}"
+                                      class="status-form">
+
+
+                                    <select name="status"
+                                            class="form-select form-select-sm"
+                                            onchange="this.form.submit()">
+
+
+                                        <option value="Pending"
+                                            {% if order.status == "Pending" %}selected{% endif %}>
+
+                                            Pending
+
+                                        </option>
+
+
+                                        <option value="Confirmed"
+                                            {% if order.status == "Confirmed" %}selected{% endif %}>
+
+                                            Confirmed
+
+                                        </option>
+
+
+                                        <option value="Shipped"
+                                            {% if order.status == "Shipped" %}selected{% endif %}>
+
+                                            Shipped
+
+                                        </option>
+
+
+                                        <option value="Delivered"
+                                            {% if order.status == "Delivered" %}selected{% endif %}>
+
+                                            Delivered
+
+                                        </option>
+
+
+                                        <option value="Cancelled"
+                                            {% if order.status == "Cancelled" %}selected{% endif %}>
+
+                                            Cancelled
+
+                                        </option>
+
+
+                                    </select>
+
+
+                                </form>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% if order.created_at %}
+
+                                {{ order.created_at.strftime("%d %b %Y") }}
+
+                                {% else %}
+
+                                -
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <a href="{{ url_for(
+                                    'admin.order_details',
+                                    order_id=order.id
+                                ) }}"
+                                   class="btn btn-sm btn-dark">
+
+                                    <i class="bi bi-eye"></i>
+
+                                    View
+
+                                </a>
+
+
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- ORDERS PAGINATION -->
+
+            <div class="d-flex justify-content-center mt-4">
+
+                <nav aria-label="Orders pagination">
+
+                    <ul class="pagination mb-0">
+
+
+                        <li class="page-item
+                            {% if not recent_orders.has_prev %}disabled{% endif %}">
+
+
+                            {% if recent_orders.has_prev %}
+
+                            <a class="page-link"
+                               href="{{ url_for(
+                                   'admin.admin_dashboard',
+                                   page=recent_orders.prev_num
+                               ) }}#orders-section">
+
+                                Previous
+
+                            </a>
+
+                            {% else %}
+
+                            <span class="page-link">
+                                Previous
+                            </span>
+
+                            {% endif %}
+
+
+                        </li>
+
+
+
+                        {% for page_num in recent_orders.iter_pages(
+                            left_edge=1,
+                            right_edge=1,
+                            left_current=2,
+                            right_current=2
+                        ) %}
+
+
+                        {% if page_num %}
+
+
+                        <li class="page-item
+                            {% if page_num == recent_orders.page %}active{% endif %}">
+
+
+                            <a class="page-link"
+                               href="{{ url_for(
+                                   'admin.admin_dashboard',
+                                   page=page_num
+                               ) }}#orders-section">
+
+                                {{ page_num }}
+
+                            </a>
+
+
+                        </li>
+
+
+                        {% else %}
+
+
+                        <li class="page-item disabled">
+
+                            <span class="page-link">
+                                ...
+                            </span>
+
+                        </li>
+
+
+                        {% endif %}
+
+
+                        {% endfor %}
+
+
+
+                        <li class="page-item
+                            {% if not recent_orders.has_next %}disabled{% endif %}">
+
+
+                            {% if recent_orders.has_next %}
+
+                            <a class="page-link"
+                               href="{{ url_for(
+                                   'admin.admin_dashboard',
+                                   page=recent_orders.next_num
+                               ) }}#orders-section">
+
+                                Next
+
+                            </a>
+
+                            {% else %}
+
+                            <span class="page-link">
+                                Next
+                            </span>
+
+                            {% endif %}
+
+
+                        </li>
+
+
+                    </ul>
+
+                </nav>
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="text-center py-5">
+
+                <i class="bi bi-bag-x fs-1 text-muted"></i>
+
+                <h5 class="mt-3">
+                    No orders yet
+                </h5>
+
+                <p class="text-muted mb-0">
+                    Customer orders will appear here.
+                </p>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================================
+             ADMIN MANAGEMENT
+        ========================================== -->
+
+        {% if is_super_admin %}
+
+        <div class="dashboard-section"
+             id="admin-management-section">
+
+
+            <div class="product-management-header">
+
+
+                <div>
+
+                    <h4 class="mb-1">
+                        Admin Management
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Create admins and assign specific permissions
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('admin.manage_admins') }}"
+                   class="btn btn-dark">
+
+                    <i class="bi bi-person-gear"></i>
+
+                    Manage Admins
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================================
+             HERO BANNER MANAGEMENT
+        ========================================== -->
+
+        {% if permissions.banners %}
+
+        <div class="dashboard-section"
+             id="banner-management-section">
+
+
+            <div class="product-management-header">
+
+
+                <div>
+
+                    <h4 class="mb-1">
+                        Hero Banner Management
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Manage your homepage hero slider banners.
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('admin.hero_banners') }}"
+                   class="btn btn-dark">
+
+                    <i class="bi bi-images"></i>
+
+                    Manage Hero Banners
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================================
+             CUSTOMER MANAGEMENT
+        ========================================== -->
+
+        {% if is_super_admin %}
+
+        <div class="dashboard-section"
+             id="customer-management-section">
+
+
+            <div class="product-management-header">
+
+
+                <div>
+
+                    <h4 class="mb-1">
+                        Customer Management
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        View and manage all registered customers.
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('admin.manage_customers') }}"
+                   class="btn btn-dark">
+
+                    <i class="bi bi-people"></i>
+
+                    Manage Customers
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================================
+             SELLER MANAGEMENT
+        ========================================== -->
+
+        {% if is_super_admin %}
+
+        <div class="seller-management-card"
+             id="seller-management-section">
+
+
+            <div class="product-management-header">
+
+
+                <div>
+
+                    <h4>
+                        <i class="bi bi-shop"></i>
+                        Seller Management
+                    </h4>
+
+                    <p class="mb-0">
+                        View and manage all registered sellers,
+                        their shops and products.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <a href="{{ url_for('admin.manage_sellers') }}"
+                       class="btn btn-dark">
+
+                        <i class="bi bi-shop"></i>
+
+                        Manage Sellers
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- SELLER SUMMARY -->
+
+            <div class="row g-3 mt-2">
+
+
+                <!-- TOTAL SELLERS -->
+
+                <div class="col-6 col-md-4">
+
+                    <div class="seller-stat-box">
+
+                        <i class="bi bi-people"></i>
+
+                        <div class="seller-stat-number">
+
+                            {{ total_sellers }}
+
+                        </div>
+
+                        <div class="seller-stat-label">
+
+                            Total Sellers
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVE SELLERS -->
+
+                <div class="col-6 col-md-4">
+
+                    <div class="seller-stat-box">
+
+                        <i class="bi bi-check-circle"></i>
+
+                        <div class="seller-stat-number">
+
+                            {{ sellers|selectattr(
+                                'seller_status',
+                                'equalto',
+                                'active'
+                            )|list|length }}
+
+                        </div>
+
+                        <div class="seller-stat-label">
+
+                            Active Sellers
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INACTIVE SELLERS -->
+
+                <div class="col-6 col-md-4">
+
+                    <div class="seller-stat-box">
+
+                        <i class="bi bi-x-circle"></i>
+
+                        <div class="seller-stat-number">
+
+                            {{ sellers|selectattr(
+                                'seller_status',
+                                'equalto',
+                                'inactive'
+                            )|list|length }}
+
+                        </div>
+
+                        <div class="seller-stat-label">
+
+                            Inactive Sellers
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================================
+             PRODUCT MANAGEMENT
+        ========================================== -->
+
+        {% if permissions.products %}
+
+        <div class="dashboard-section"
+             id="product-management-section">
+
+
+            <div class="product-management-header">
+
+
+                <div>
+
+                    <h4 class="mb-1">
+                        Product Management
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Manage your store products.
+                    </p>
+
+                </div>
+
+
+                <a href="{{ url_for('product.add_product') }}"
+                   class="btn btn-dark">
+
+                    <i class="bi bi-plus-lg"></i>
+
+                    Add Product
+
+                </a>
+
+
+            </div>
+
+
+
+            {% if products %}
+
+
+            <div class="row g-4">
+
+
+                {% for product in products %}
+
+                {% include "components/admin_product_card.html" %}
+
+                {% endfor %}
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="text-center py-5">
+
+                <i class="bi bi-box-seam fs-1 text-muted"></i>
+
+                <h4 class="mt-3">
+                    No products added yet.
+                </h4>
+
+                <p class="text-muted">
+                    Start adding products to your store.
+                </p>
+
+
+                <a href="{{ url_for('product.add_product') }}"
+                   class="btn btn-dark mt-2">
+
+                    Add Your First Product
+
+                </a>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================================
+             NO PERMISSIONS
+        ========================================== -->
+
+        {% if
+            not permissions.products
+            and not permissions.categories
+            and not permissions.orders
+            and not permissions.customers
+            and not permissions.banners
+        %}
+
+
+        <div class="dashboard-section text-center py-5">
+
+
+            <i class="bi bi-shield-lock fs-1 text-muted"></i>
+
+
+            <h4 class="mt-3">
+                No Permissions Assigned
+            </h4>
+
+
+            <p class="text-muted mb-0">
+
+                You currently do not have permission
+                to manage any section.
+
+            </p>
+
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+    function openOrders(status) {
+
+        const section =
+            document.getElementById(
+                "orders-section"
+            );
+
+        if (!section) {
+            return;
+        }
+
+
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+
+        document
+            .querySelectorAll(
+                ".orders-table tbody tr"
+            )
+            .forEach(function(row) {
+
+
+                if (status === "all") {
+
+                    row.style.display = "";
+
+                }
+
+                else {
+
+                    if (
+                        row.dataset.status
+                        === status
+                    ) {
+
+                        row.style.display = "";
+
+                    }
+
+                    else {
+
+                        row.style.display = "none";
+
+                    }
+
+                }
+
+            });
+
+    }
+
+
+
+    function filterOrders(status) {
+
+        openOrders(status);
+
+    }
+
+
+
+    function openCustomerManagement() {
+
+        const section =
+            document.getElementById(
+                "customer-management-section"
+            );
+
+
+        if (section) {
+
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+    }
+
+
+
+    function openProductManagement() {
+
+        const section =
+            document.getElementById(
+                "product-management-section"
+            );
+
+
+        if (section) {
+
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+    }
+
+
+
+    function openSellerManagement() {
+
+        const section =
+            document.getElementById(
+                "seller-management-section"
+            );
+
+
+        if (section) {
+
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+    }
+
+
+
+    function setOrderFilter(status) {
+
+        if (status === "all") {
+
+            document
+                .querySelectorAll(
+                    ".orders-table tbody tr"
+                )
+                .forEach(function(row) {
+
+                    row.style.display = "";
+
+                });
+
+        }
+
+    }
+
+</script>
+
+{% endblock %}

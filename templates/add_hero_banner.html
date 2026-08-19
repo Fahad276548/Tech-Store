@@ -1,0 +1,297 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Add Hero Banner
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Add Hero Banner
+            </h2>
+
+            <p class="text-muted mb-0">
+                Add a new banner to your homepage slider.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('admin.hero_banners') }}"
+            class="btn btn-secondary"
+        >
+            <i class="bi bi-arrow-left"></i>
+            Back to Banners
+        </a>
+
+    </div>
+
+
+    <!-- Add Banner Card -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <!-- Banner Title -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Banner Title
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        class="form-control"
+                        placeholder="Example: New Season Collection"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Banner Subtitle -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Banner Subtitle
+                    </label>
+
+                    <textarea
+                        name="subtitle"
+                        class="form-control"
+                        rows="3"
+                        maxlength="255"
+                        placeholder="Example: Discover our latest products and exclusive collection."
+                    ></textarea>
+
+                    <small class="text-muted">
+                        Optional
+                    </small>
+
+                </div>
+
+
+                <!-- Button Text -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Button Text
+                    </label>
+
+                    <input
+                        type="text"
+                        name="button_text"
+                        class="form-control"
+                        placeholder="Example: Shop Now"
+                        maxlength="100"
+                    >
+
+                    <small class="text-muted">
+                        Optional
+                    </small>
+
+                </div>
+
+
+                <!-- Button Link -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Button Link
+                    </label>
+
+                    <input
+                        type="text"
+                        name="button_link"
+                        class="form-control"
+                        placeholder="Example: /customer/dashboard"
+                        maxlength="255"
+                    >
+
+                    <small class="text-muted">
+                        Example: /customer/dashboard
+                    </small>
+
+                </div>
+
+
+                <!-- Banner Image -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        Banner Image
+                    </label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        class="form-control"
+                        accept="image/*"
+                        required
+                    >
+
+                    <small class="text-muted">
+                        Select the image that will appear in the homepage slider.
+                    </small>
+
+                </div>
+
+
+                <!-- Image Preview -->
+                <div
+                    id="imagePreviewContainer"
+                    class="mb-4"
+                    style="display:none;"
+                >
+
+                    <label class="form-label fw-semibold">
+                        Image Preview
+                    </label>
+
+                    <div
+                        class="border rounded p-2"
+                        style="background:#f7f7f7;"
+                    >
+
+                        <img
+                            id="imagePreview"
+                            src=""
+                            alt="Banner Preview"
+                            style="
+                                width:100%;
+                                max-height:350px;
+                                object-fit:cover;
+                            "
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Active Status -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        Banner Status
+                    </label>
+
+                    <select
+                        name="is_active"
+                        class="form-select"
+                    >
+
+                        <option value="1" selected>
+                            Active
+                        </option>
+
+                        <option value="0">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                    >
+
+                        <i class="bi bi-plus-lg"></i>
+                        Add Banner
+
+                    </button>
+
+
+                    <a
+                        href="{{ url_for('admin.hero_banners') }}"
+                        class="btn btn-outline-secondary"
+                    >
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const imageInput = document.querySelector(
+    'input[name="image"]'
+);
+
+const imagePreview = document.getElementById(
+    "imagePreview"
+);
+
+const imagePreviewContainer = document.getElementById(
+    "imagePreviewContainer"
+);
+
+
+if (imageInput) {
+
+    imageInput.addEventListener(
+        "change",
+        function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+
+                imagePreviewContainer.style.display = "none";
+
+                imagePreview.src = "";
+
+                return;
+            }
+
+
+            const reader = new FileReader();
+
+
+            reader.onload = function (event) {
+
+                imagePreview.src = event.target.result;
+
+                imagePreviewContainer.style.display = "block";
+
+            };
+
+
+            reader.readAsDataURL(file);
+
+        }
+    );
+
+}
+
+</script>
+
+{% endblock %}

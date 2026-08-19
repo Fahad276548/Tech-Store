@@ -1,0 +1,298 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Create Admin
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Create New Admin
+            </h2>
+
+            <p class="text-muted mb-0">
+                Create an admin account and assign permissions.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('admin.manage_admins') }}"
+            class="btn btn-secondary"
+        >
+            Back
+        </a>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form method="POST">
+
+                <!-- NAME -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Admin Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        class="form-control"
+                        placeholder="Enter admin name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="admin@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DOB -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Date of Birth
+                    </label>
+
+                    <input
+                        type="date"
+                        name="dob"
+                        class="form-control"
+                    >
+
+                </div>
+
+
+                <!-- CONTACT -->
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        Contact
+                    </label>
+
+                    <input
+                        type="text"
+                        name="contact"
+                        class="form-control"
+                        placeholder="03XXXXXXXXX"
+                    >
+
+                </div>
+
+
+                <!-- PERMISSIONS -->
+
+                <div class="mb-4">
+
+                    <h5 class="fw-bold mb-3">
+                        Admin Permissions
+                    </h5>
+
+
+                    <div class="border rounded p-3">
+
+
+                        <!-- PRODUCTS -->
+
+                        <div class="form-check mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="products"
+                                id="products"
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="products"
+                            >
+                                <strong>Products</strong>
+
+                                <div class="text-muted small">
+                                    Add, edit and delete products.
+                                </div>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- CATEGORIES -->
+
+                        <div class="form-check mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="categories"
+                                id="categories"
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="categories"
+                            >
+                                <strong>Categories</strong>
+
+                                <div class="text-muted small">
+                                    Manage product categories.
+                                </div>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- ORDERS -->
+
+                        <div class="form-check mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="orders"
+                                id="orders"
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="orders"
+                            >
+                                <strong>Orders</strong>
+
+                                <div class="text-muted small">
+                                    View and manage customer orders.
+                                </div>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- CUSTOMERS -->
+
+                        <div class="form-check mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="customers"
+                                id="customers"
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="customers"
+                            >
+                                <strong>Customers</strong>
+
+                                <div class="text-muted small">
+                                    View customer information.
+                                </div>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- BANNERS -->
+
+                        <div class="form-check">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                name="banners"
+                                id="banners"
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="banners"
+                            >
+                                <strong>Hero Banners</strong>
+
+                                <div class="text-muted small">
+                                    Add, edit and delete homepage banners.
+                                </div>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="btn btn-dark"
+                >
+
+                    <i class="bi bi-person-plus"></i>
+
+                    Create Admin
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

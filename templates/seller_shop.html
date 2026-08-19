@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Shop - TechStore</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f5f5;
+            color: #111;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #111;
+            color: white;
+            padding: 25px 15px;
+            z-index: 1000;
+        }
+
+        .brand {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+        }
+
+        .seller-label {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: -25px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 6px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ccc;
+            text-decoration: none;
+            padding: 12px 15px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: white;
+            color: #111;
+        }
+
+        .sidebar-menu i {
+            font-size: 17px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .top-navbar {
+            background: white;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .seller-account {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .seller-account-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .dashboard-body {
+            padding: 30px;
+        }
+
+        .shop-header {
+            background: #111;
+            color: white;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        .shop-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .shop-header p {
+            color: #ccc;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: white;
+            color: #111;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-header h5 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .section-body {
+            padding: 25px;
+        }
+
+        .info-box {
+            border: 1px solid #eee;
+            padding: 18px;
+            height: 100%;
+            background: #fafafa;
+        }
+
+        .info-label {
+            color: #777;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            border-radius: 0;
+            font-size: 13px;
+            padding: 11px 12px;
+        }
+
+        .form-control:focus {
+            border-color: #111;
+            box-shadow: none;
+        }
+
+        .btn-dark {
+            border-radius: 0;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 18px;
+        }
+
+        .product-card {
+            border: 1px solid #eee;
+            background: white;
+            height: 100%;
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f1f1f1;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .product-price {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .product-stock {
+            color: #777;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .empty-box {
+            text-align: center;
+            padding: 45px 20px;
+            color: #999;
+        }
+
+        .empty-box i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .empty-box p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .back-btn {
+            color: #111;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 991px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main-content {
+                margin-left: 210px;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .dashboard-body {
+                padding: 20px 15px;
+            }
+
+            .top-navbar {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            TECHSTORE
+        </div>
+
+        <div class="seller-label">
+            SELLER PORTAL
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="{{ url_for('seller.seller_dashboard') }}">
+                    <i class="bi bi-grid-1x2"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('seller.seller_products') }}">
+                    <i class="bi bi-box-seam"></i>
+                    My Products
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('seller.seller_orders') }}">
+                    <i class="bi bi-cart-check"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="bi bi-people"></i>
+                    Customers
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('seller.seller_sales') }}">
+                    <i class="bi bi-bar-chart"></i>
+                    Sales
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('seller.seller_stock') }}">
+                    <i class="bi bi-boxes"></i>
+                    Stock
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('seller.seller_shop') }}" class="active">
+                    <i class="bi bi-shop"></i>
+                    My Shop
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <div class="main-content">
+
+        <div class="top-navbar">
+
+            <h1 class="page-title">
+                My Shop
+            </h1>
+
+            <div class="seller-account">
+
+                <div class="seller-account-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <span>
+                    {{ user.name if user else 'Seller Account' }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-body">
+
+            <div class="shop-header">
+
+                <h2>
+                    {{ seller_account.shop_name }}
+                </h2>
+
+                <p>
+                    {{ seller_account.shop_description or 'No shop description added yet.' }}
+                </p>
+
+                <span class="status-badge">
+                    {{ seller_account.seller_status }}
+                </span>
+
+            </div>
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <h5>
+                        Shop Information
+                    </h5>
+
+                </div>
+
+                <div class="section-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+                                    Shop Name
+                                </div>
+
+                                <div class="info-value">
+                                    {{ seller_account.shop_name }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+                                    Shop Status
+                                </div>
+
+                                <div class="info-value">
+                                    {{ seller_account.seller_status }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+                                    Seller Since
+                                </div>
+
+                                <div class="info-value">
+
+                                    {% if seller_account.created_at %}
+                                        {{ seller_account.created_at.strftime('%d %B %Y') }}
+                                    {% else %}
+                                        Not Available
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+                                    Seller ID
+                                </div>
+
+                                <div class="info-value">
+                                    #{{ seller_account.id }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <h5>
+                        Seller Information
+                    </h5>
+
+                </div>
+
+                <div class="section-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+                                    Full Name
+                                </div>
+
+                                <div class="info-value">
+                                    {{ user.name }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+                                    Email
+                                </div>
+
+                                <div class="info-value">
+                                    {{ user.email }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+                                    Contact
+                                </div>
+
+                                <div class="info-value">
+                                    {{ user.contact }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+                                    Date of Birth
+                                </div>
+
+                                <div class="info-value">
+                                    {{ user.dob }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <h5>
+                        Edit Shop
+                    </h5>
+
+                </div>
+
+                <div class="section-body">
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('seller.seller_shop') }}"
+                    >
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Shop Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="shop_name"
+                                class="form-control"
+                                value="{{ seller_account.shop_name }}"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Shop Description
+                            </label>
+
+                            <textarea
+                                name="shop_description"
+                                class="form-control"
+                                rows="5"
+                            >{{ seller_account.shop_description or '' }}</textarea>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-dark"
+                        >
+                            <i class="bi bi-check2"></i>
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <h5>
+                        My Products
+                    </h5>
+
+                    <a
+                        href="{{ url_for('seller.seller_products') }}"
+                        class="back-btn"
+                    >
+                        View All
+                    </a>
+
+                </div>
+
+                <div class="section-body">
+
+                    {% if seller_account.products %}
+
+                        <div class="row g-4">
+
+                            {% for product in seller_account.products %}
+
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+
+                                    <div class="product-card">
+
+                                        {% if product.image %}
+
+                                            <img
+                                                src="{{ url_for('static', filename='images/' + product.image) }}"
+                                                class="product-image"
+                                                alt="{{ product.name }}"
+                                            >
+
+                                        {% else %}
+
+                                            <div
+                                                class="product-image d-flex align-items-center justify-content-center"
+                                            >
+                                                <i
+                                                    class="bi bi-image"
+                                                    style="font-size:40px;color:#aaa;"
+                                                ></i>
+                                            </div>
+
+                                        {% endif %}
+
+                                        <div class="product-info">
+
+                                            <div class="product-name">
+                                                {{ product.name }}
+                                            </div>
+
+                                            <div class="product-price">
+                                                Rs. {{ "%.2f"|format(product.price) }}
+                                            </div>
+
+                                            <div class="product-stock">
+                                                Stock: {{ product.stock }}
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="empty-box">
+
+                            <i class="bi bi-box-seam"></i>
+
+                            <p>
+                                You have not added any products yet.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

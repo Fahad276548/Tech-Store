@@ -1,0 +1,256 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Edit Admin
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+
+                        <h3 class="fw-bold mb-1">
+                            Edit Admin
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Update admin information and permissions.
+                        </p>
+
+                    </div>
+
+                    <form method="POST">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control"
+                                    value="{{ admin_user.name }}"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Contact
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="contact"
+                                    class="form-control"
+                                    value="{{ admin_user.contact }}"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label class="form-label">
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    value="{{ admin_user.email }}"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label class="form-label">
+                                    New Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Leave empty to keep current password"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="fw-bold mb-3">
+                            Admin Permissions
+                        </h5>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <div class="form-check border rounded p-3">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="products"
+                                        id="products"
+                                        {% if permission.products %}checked{% endif %}
+                                    >
+
+                                    <label
+                                        class="form-check-label"
+                                        for="products"
+                                    >
+                                        Products Management
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="form-check border rounded p-3">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        id="categories"
+                                        {% if permission.categories %}checked{% endif %}
+                                    >
+
+                                    <label
+                                        class="form-check-label"
+                                        for="categories"
+                                    >
+                                        Categories Management
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="form-check border rounded p-3">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="orders"
+                                        id="orders"
+                                        {% if permission.orders %}checked{% endif %}
+                                    >
+
+                                    <label
+                                        class="form-check-label"
+                                        for="orders"
+                                    >
+                                        Orders Management
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="form-check border rounded p-3">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="customers"
+                                        id="customers"
+                                        {% if permission.customers %}checked{% endif %}
+                                    >
+
+                                    <label
+                                        class="form-check-label"
+                                        for="customers"
+                                    >
+                                        Customers Management
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="form-check border rounded p-3">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="banners"
+                                        id="banners"
+                                        {% if permission.banners %}checked{% endif %}
+                                    >
+
+                                    <label
+                                        class="form-check-label"
+                                        for="banners"
+                                    >
+                                        Banner Management
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+
+                            <a
+                                href="{{ url_for('admin.manage_admins') }}"
+                                class="btn btn-outline-secondary"
+                            >
+                                Cancel
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn btn-dark"
+                            >
+                                <i class="bi bi-check-lg"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

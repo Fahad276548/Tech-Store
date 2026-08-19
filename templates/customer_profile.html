@@ -1,0 +1,298 @@
+{% block content %}
+
+<style>
+    .profile-page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 55px 20px 70px;
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .profile-avatar {
+        width: 88px;
+        height: 88px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dc3545, #a71d2a);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        font-weight: 700;
+        box-shadow: 0 12px 30px rgba(220, 53, 69, 0.25);
+    }
+
+    .profile-header h2 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--ink, #222);
+    }
+
+    .profile-header p {
+        margin: 8px 0 0;
+        color: var(--ink-soft, #777);
+        font-size: 15px;
+    }
+
+    .profile-card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 35px;
+        border: 1px solid #eeeeee;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
+    }
+
+    .profile-card-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .profile-card-title h4 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ink, #222);
+    }
+
+    .profile-card-title span {
+        font-size: 13px;
+        color: #777;
+    }
+
+    .profile-info {
+        display: flex;
+        align-items: center;
+        min-height: 68px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .profile-info:last-child {
+        border-bottom: none;
+    }
+
+    .profile-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border-radius: 10px;
+        background: #fff1f2;
+        color: #dc3545;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-size: 17px;
+    }
+
+    .profile-label {
+        width: 170px;
+        color: var(--ink-soft, #777);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .profile-value {
+        flex: 1;
+        color: var(--ink, #222);
+        font-size: 15px;
+        font-weight: 500;
+        word-break: break-word;
+    }
+
+    .profile-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+        padding-top: 25px;
+        border-top: 1px solid #eeeeee;
+    }
+
+    .profile-actions .btn {
+        min-height: 46px;
+        padding: 10px 22px;
+        border-radius: 9px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+    .profile-actions .btn-danger {
+        background: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .profile-actions .btn-danger:hover {
+        background: #bb2d3b;
+        border-color: #bb2d3b;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(220, 53, 69, 0.2);
+    }
+
+    .profile-actions .btn-outline-dark:hover {
+        transform: translateY(-2px);
+    }
+
+    .profile-alert {
+        margin-bottom: 22px;
+        border-radius: 10px;
+    }
+
+    @media (max-width: 767px) {
+        .profile-page {
+            padding: 35px 15px 50px;
+        }
+
+        .profile-card {
+            padding: 24px 20px;
+            border-radius: 15px;
+        }
+
+        .profile-header h2 {
+            font-size: 25px;
+        }
+
+        .profile-info {
+            align-items: flex-start;
+        }
+
+        .profile-label {
+            width: 125px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .profile-card {
+            padding: 22px 16px;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            column-gap: 12px;
+            row-gap: 4px;
+            padding: 15px 0;
+        }
+
+        .profile-icon {
+            grid-row: span 2;
+            margin-right: 0;
+        }
+
+        .profile-label {
+            width: auto;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .profile-value {
+            font-size: 14px;
+        }
+
+        .profile-actions {
+            flex-direction: column;
+        }
+
+        .profile-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="profile-page">
+
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ user.name[0]|upper if user.name else 'U' }}
+        </div>
+
+        <h2>My Profile</h2>
+        <p>Manage and view your TechStore account information</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show profile-alert" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="profile-card">
+
+        <div class="profile-card-title">
+            <h4>Personal Information</h4>
+            <span>Account Details</span>
+        </div>
+
+        <div class="profile-info">
+            <div class="profile-icon">
+                <i class="bi bi-person"></i>
+            </div>
+            <div class="profile-label">Full Name</div>
+            <div class="profile-value">{{ user.name }}</div>
+        </div>
+
+        <div class="profile-info">
+            <div class="profile-icon">
+                <i class="bi bi-envelope"></i>
+            </div>
+            <div class="profile-label">Email</div>
+            <div class="profile-value">{{ user.email }}</div>
+        </div>
+
+        <div class="profile-info">
+            <div class="profile-icon">
+                <i class="bi bi-telephone"></i>
+            </div>
+            <div class="profile-label">Contact</div>
+            <div class="profile-value">{{ user.contact }}</div>
+        </div>
+
+        <div class="profile-info">
+            <div class="profile-icon">
+                <i class="bi bi-calendar3"></i>
+            </div>
+            <div class="profile-label">Date of Birth</div>
+            <div class="profile-value">
+                {{ user.dob.strftime('%d %b %Y') if user.dob else '-' }}
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{{ url_for('customer.edit_profile') }}" class="btn btn-danger">
+                <i class="bi bi-pencil-square me-1"></i>
+                Edit Profile
+            </a>
+
+            <a href="{{ url_for('customer.change_password') }}" class="btn btn-outline-dark">
+                <i class="bi bi-shield-lock me-1"></i>
+                Change Password
+            </a>
+
+        </div>
+        <br><br>
+        <a href="{{ url_for('customer.customer_dashboard') }}" class="btn btn-outline-dark">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

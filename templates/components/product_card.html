@@ -1,0 +1,681 @@
+<div class="store-product-card">
+
+    <div class="store-product-image-box">
+
+        {% if product.images and product.images|length > 0 %}
+
+        <img
+            src="{{ url_for('static', filename='images/' + product.images[0].image) }}"
+            alt="{{ product.name }}"
+            class="store-product-image"
+        >
+
+        {% elif product.image %}
+
+        <img
+            src="{{ url_for('static', filename='images/' + product.image) }}"
+            alt="{{ product.name }}"
+            class="store-product-image"
+        >
+
+        {% else %}
+
+        <div class="store-no-image">
+            <i class="bi bi-image"></i>
+            <span>No Image</span>
+        </div>
+
+        {% endif %}
+
+        <button
+            type="button"
+            class="store-wishlist-btn"
+            title="Wishlist"
+        >
+            <i class="bi bi-heart"></i>
+        </button>
+
+    </div>
+
+
+    <div class="store-product-info">
+
+        <h3 class="store-product-name">
+            {{ product.name }}
+        </h3>
+
+
+        {% if product.category %}
+
+        <div class="store-product-category">
+            {{ product.category.name }}
+        </div>
+
+        {% endif %}
+
+
+        {% if product.description %}
+
+        <p
+            class="store-product-description"
+            onclick="this.classList.toggle('show-full-description')"
+            title="Click to read more"
+        >
+            {{ product.description }}
+        </p>
+
+        {% else %}
+
+        <p class="store-product-description">
+            No description available.
+        </p>
+
+        {% endif %}
+
+
+        {% if product.stock > 0 %}
+
+        <div class="store-stock">
+            {{ product.stock }} items available
+        </div>
+
+        {% else %}
+
+        <div class="store-stock store-out-stock">
+            Out of stock
+        </div>
+
+        {% endif %}
+
+
+        <div class="store-price-cart-row">
+
+            <div class="store-price-area">
+
+                <span class="store-price-label">
+                    PRICE
+                </span>
+
+                <span class="store-product-price">
+                    Rs. {{ product.price }}
+                </span>
+
+            </div>
+
+
+            {% if session.get("role") == "customer" %}
+
+                {% if product.stock > 0 %}
+
+                <form
+                    action="{{ url_for('customer.add_to_cart', product_id=product.id) }}"
+                    method="POST"
+                    class="store-cart-form"
+                >
+
+                    <button
+                        type="submit"
+                        class="store-cart-button"
+                    >
+                        <i class="bi bi-cart-plus"></i>
+                        <span>Add to cart</span>
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <button
+                    type="button"
+                    class="store-cart-button store-disabled-button"
+                    disabled
+                >
+                    Out of stock
+                </button>
+
+                {% endif %}
+
+            {% else %}
+
+                {% if product.stock > 0 %}
+
+                <a
+                    href="{{ url_for('auth.login') }}"
+                    class="store-cart-button"
+                >
+                    <i class="bi bi-cart-plus"></i>
+                    <span>Add to cart</span>
+                </a>
+
+                {% else %}
+
+                <button
+                    type="button"
+                    class="store-cart-button store-disabled-button"
+                    disabled
+                >
+                    Out of stock
+                </button>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+
+        <a
+            href="{{ url_for('product.product_details', product_id=product.id) }}"
+            class="store-view-details"
+        >
+            <span>View Details</span>
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</div>
+
+
+<style>
+
+.store-product-card {
+    width: 100%;
+    height: 520px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    border: 1px solid #e5e5e5;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.store-product-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+
+.store-product-image-box {
+    width: 100%;
+    height: 250px;
+
+    flex-shrink: 0;
+
+    position: relative;
+
+    background: #eeeafd;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+.store-product-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    transition: transform 0.3s ease;
+}
+
+
+.store-product-card:hover .store-product-image {
+    transform: scale(1.04);
+}
+
+
+.store-no-image {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    color: #888;
+
+    font-size: 14px;
+}
+
+
+.store-no-image i {
+    font-size: 42px;
+}
+
+
+.store-wishlist-btn {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(91, 79, 145, 0.9);
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.store-wishlist-btn:hover {
+    background: #5d528f;
+
+    transform: scale(1.08);
+}
+
+
+.store-product-info {
+    width: 100%;
+
+    height: 270px;
+
+    padding: 15px 16px 12px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.store-product-name {
+    width: 100%;
+
+    height: 48px;
+
+    margin: 0 0 5px;
+
+    color: #303039;
+
+    font-size: 20px;
+
+    line-height: 24px;
+
+    font-weight: 700;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+
+.store-product-category {
+    width: fit-content;
+
+    max-width: 100%;
+
+    height: 22px;
+
+    line-height: 20px;
+
+    padding: 0 7px;
+
+    margin-bottom: 6px;
+
+    border: 1px solid #aaa;
+
+    border-radius: 4px;
+
+    color: #555;
+
+    background: #ffffff;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    box-sizing: border-box;
+}
+
+
+.store-product-description {
+    width: 100%;
+
+    height: 63px;
+
+    margin: 0 0 5px;
+
+    color: #555;
+
+    font-size: 13px;
+
+    line-height: 21px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+
+.store-product-description.show-full-description {
+    height: 105px;
+
+    overflow-y: auto;
+}
+
+
+.store-stock {
+    width: 100%;
+
+    height: 18px;
+
+    margin-bottom: 5px;
+
+    color: #777;
+
+    font-size: 11px;
+
+    line-height: 18px;
+
+    white-space: nowrap;
+}
+
+
+.store-out-stock {
+    color: #dc3545;
+}
+
+
+.store-price-cart-row {
+    width: 100%;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    box-sizing: border-box;
+
+    margin-top: auto;
+}
+
+
+.store-price-area {
+    width: 38%;
+
+    height: 48px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+
+.store-price-label {
+    display: block;
+
+    color: #555;
+
+    font-size: 9px;
+
+    line-height: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+.store-product-price {
+    display: block;
+
+    color: #292929;
+
+    font-size: 20px;
+
+    line-height: 25px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.store-cart-form {
+    width: 62%;
+
+    height: 45px;
+
+    margin: 0;
+
+    padding: 0;
+
+    flex-shrink: 0;
+}
+
+
+.store-cart-button {
+    width: 100%;
+
+    height: 45px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #625791;
+
+    color: #ffffff;
+
+    padding: 0 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.store-cart-button:hover {
+    background: #51477f;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    transform: translateY(-1px);
+}
+
+
+.store-disabled-button {
+    background: #999999;
+
+    cursor: not-allowed;
+}
+
+
+.store-disabled-button:hover {
+    background: #999999;
+
+    transform: none;
+}
+
+
+.store-view-details {
+    width: 100%;
+
+    height: 32px;
+
+    min-height: 32px;
+
+    margin-top: 5px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    color: #555555;
+
+    font-size: 12px;
+
+    line-height: 20px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+}
+
+
+.store-view-details:hover {
+    color: #625791;
+
+    text-decoration: none;
+}
+
+
+.store-view-details i {
+    font-size: 11px;
+}
+
+
+@media (max-width: 575px) {
+
+    .store-product-card {
+        height: 510px;
+    }
+
+    .store-product-image-box {
+        height: 245px;
+    }
+
+    .store-product-info {
+        height: 265px;
+    }
+
+    .store-product-name {
+        font-size: 19px;
+    }
+
+    .store-product-description {
+        font-size: 13px;
+    }
+
+    .store-product-price {
+        font-size: 18px;
+    }
+
+    .store-cart-button {
+        font-size: 12px;
+        padding: 0 7px;
+    }
+
+}
+
+
+@media (min-width: 576px) and (max-width: 991px) {
+
+    .store-product-card {
+        height: 515px;
+    }
+
+    .store-product-image-box {
+        height: 250px;
+    }
+
+}
+
+
+</style>

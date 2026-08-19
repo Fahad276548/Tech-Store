@@ -1,0 +1,638 @@
+{% block title %}
+Track Order
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    body {
+        margin: 0;
+        background: #f7f7f7;
+        font-family: Arial, sans-serif;
+    }
+
+    .track-page {
+        min-height: 100vh;
+        background: #f7f7f7;
+        padding: 55px 20px 80px;
+        box-sizing: border-box;
+    }
+
+    .track-wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .track-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .track-header h1 {
+        font-size: 34px;
+        font-weight: 700;
+        color: #111;
+        margin: 0 0 8px;
+        letter-spacing: -0.5px;
+    }
+
+    .track-header p {
+        color: #777;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .order-status-card {
+        background: #111;
+        color: #fff;
+        border-radius: 14px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .status-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .status-label {
+        font-size: 12px;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 7px;
+    }
+
+    .order-number {
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 18px;
+        border-radius: 30px;
+        background: #fff;
+        color: #111;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .info-card {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        border-radius: 12px;
+        padding: 28px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .section-title-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #f1f1f1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #111;
+        font-size: 17px;
+    }
+
+    .section-title h3 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 700;
+        color: #111;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .info-box {
+        background: #fafafa;
+        border: 1px solid #eeeeee;
+        border-radius: 8px;
+        padding: 15px 17px;
+    }
+
+    .info-box-label {
+        display: block;
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 5px;
+    }
+
+    .info-box-value {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #111;
+        word-break: break-word;
+    }
+
+    .product-header {
+        display: grid;
+        grid-template-columns: 1fr 120px 120px 130px;
+        gap: 15px;
+        padding: 0 15px 12px;
+        border-bottom: 1px solid #e5e5e5;
+        color: #888;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .product-row {
+        display: grid;
+        grid-template-columns: 1fr 120px 120px 130px;
+        gap: 15px;
+        align-items: center;
+        padding: 18px 15px;
+        border-bottom: 1px solid #eeeeee;
+    }
+
+    .product-row:last-child {
+        border-bottom: none;
+    }
+
+    .product-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #111;
+    }
+
+    .product-detail {
+        font-size: 13px;
+        color: #555;
+    }
+
+    .product-total {
+        font-size: 14px;
+        font-weight: 700;
+        color: #111;
+        text-align: right;
+    }
+
+    .order-total {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 25px;
+        padding: 22px 15px 0;
+        border-top: 1px solid #e5e5e5;
+        margin-top: 5px;
+    }
+
+    .order-total-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #555;
+    }
+
+    .order-total-price {
+        font-size: 23px;
+        font-weight: 700;
+        color: #d0202a;
+    }
+
+    .address-box {
+        background: #fafafa;
+        border: 1px solid #eeeeee;
+        border-radius: 8px;
+        padding: 18px;
+        margin-top: 18px;
+    }
+
+    .address-box-label {
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 7px;
+    }
+
+    .address-box-value {
+        font-size: 14px;
+        color: #222;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .track-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .track-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    .track-btn-primary {
+        background: #111;
+        color: #fff;
+    }
+
+    .track-btn-primary:hover {
+        background: #d0202a;
+        color: #fff;
+    }
+
+    .track-btn-secondary {
+        background: #fff;
+        color: #111;
+        border: 1px solid #dcdcdc;
+    }
+
+    .track-btn-secondary:hover {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+    }
+
+    @media (max-width: 767px) {
+
+        .track-page {
+            padding: 35px 15px 55px;
+        }
+
+        .track-header h1 {
+            font-size: 27px;
+        }
+
+        .order-status-card {
+            padding: 22px;
+        }
+
+        .status-top {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .order-number {
+            font-size: 20px;
+        }
+
+        .info-card {
+            padding: 20px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .product-header {
+            display: none;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 17px 5px;
+        }
+
+        .product-name {
+            grid-column: 1 / -1;
+        }
+
+        .product-total {
+            text-align: left;
+        }
+
+        .order-total {
+            justify-content: space-between;
+            gap: 10px;
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        .track-actions {
+            flex-direction: column;
+        }
+
+        .track-btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+<div class="track-page">
+
+    <div class="track-wrapper">
+
+        <div class="track-header">
+
+            <h1>
+                Track Your Order
+            </h1>
+
+            <p>
+                View your order details, products and delivery information
+            </p>
+
+        </div>
+
+        <div class="order-status-card">
+
+            <div class="status-top">
+
+                <div>
+
+                    <div class="status-label">
+                        Order Number
+                    </div>
+
+                    <div class="order-number">
+                        {{ order.order_number }}
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <div class="status-label">
+                        Current Status
+                    </div>
+
+                    <span class="status-badge">
+                        {{ order.status }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+                    <i class="bi bi-receipt"></i>
+                </div>
+
+                <h3>
+                    Order Information
+                </h3>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+
+                    <span class="info-box-label">
+                        Order Number
+                    </span>
+
+                    <span class="info-box-value">
+                        {{ order.order_number }}
+                    </span>
+
+                </div>
+
+                <div class="info-box">
+
+                    <span class="info-box-label">
+                        Order ID
+                    </span>
+
+                    <span class="info-box-value">
+                        #{{ order.id }}
+                    </span>
+
+                </div>
+
+                <div class="info-box">
+
+                    <span class="info-box-label">
+                        Order Date
+                    </span>
+
+                    <span class="info-box-value">
+                        {{ order.created_at }}
+                    </span>
+
+                </div>
+
+                <div class="info-box">
+
+                    <span class="info-box-label">
+                        Expected Delivery
+                    </span>
+
+                    <span class="info-box-value">
+                        {{ order.delivery_date }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+                    <i class="bi bi-bag-check"></i>
+                </div>
+
+                <h3>
+                    Ordered Products
+                </h3>
+
+            </div>
+
+            <div class="product-header">
+
+                <div>
+                    Product
+                </div>
+
+                <div>
+                    Quantity
+                </div>
+
+                <div>
+                    Price
+                </div>
+
+                <div class="text-end">
+                    Subtotal
+                </div>
+
+            </div>
+
+            {% for item in order.items %}
+
+            <div class="product-row">
+
+                <div class="product-name">
+                    {{ item.product.name }}
+                </div>
+
+                <div class="product-detail">
+                    {{ item.quantity }}
+                </div>
+
+                <div class="product-detail">
+                    Rs. {{ item.price }}
+                </div>
+
+                <div class="product-total">
+                    Rs. {{ item.price * item.quantity }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <div class="order-total">
+
+                <span class="order-total-label">
+                    Order Total
+                </span>
+
+                <span class="order-total-price">
+                    Rs. {{ order.total_amount }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="section-title">
+
+                <div class="section-title-icon">
+                    <i class="bi bi-truck"></i>
+                </div>
+
+                <h3>
+                    Delivery Details
+                </h3>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+
+                    <span class="info-box-label">
+                        Phone
+                    </span>
+
+                    <span class="info-box-value">
+                        {{ order.phone }}
+                    </span>
+
+                </div>
+
+                <div class="info-box">
+
+                    <span class="info-box-label">
+                        City
+                    </span>
+
+                    <span class="info-box-value">
+                        {{ order.city }}
+                    </span>
+
+                </div>
+
+                <div class="info-box">
+
+                    <span class="info-box-label">
+                        Payment Method
+                    </span>
+
+                    <span class="info-box-value">
+                        {{ order.payment_method }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="address-box">
+
+                <div class="address-box-label">
+                    Delivery Address
+                </div>
+
+                <p class="address-box-value">
+                    {{ order.address }}
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="track-actions">
+
+            <a
+                href="{{ url_for('order.my_orders') }}"
+                class="track-btn track-btn-primary"
+            >
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back to My Orders
+
+            </a>
+
+            <a
+                href="{{ url_for('customer.customer_dashboard') }}"
+                class="track-btn track-btn-secondary"
+            >
+
+                <i class="bi bi-shop"></i>
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

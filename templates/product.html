@@ -1,0 +1,414 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Add Product
+{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">
+    Add Product
+</h2>
+
+<form
+    method="POST"
+    enctype="multipart/form-data"
+>
+
+    <!-- Product Name -->
+    <div class="mb-3">
+
+        <label class="form-label">
+            Product Name
+        </label>
+
+        <input
+            type="text"
+            name="name"
+            class="form-control"
+            required
+        >
+
+    </div>
+
+
+    <!-- Price -->
+    <div class="mb-3">
+
+        <label class="form-label">
+            Price
+        </label>
+
+        <input
+            type="number"
+            name="price"
+            class="form-control"
+            step="0.01"
+            required
+        >
+
+    </div>
+
+
+    <!-- Description -->
+    <div class="mb-3">
+
+        <label class="form-label">
+            Description
+        </label>
+
+        <textarea
+            name="description"
+            class="form-control"
+            rows="5"
+        ></textarea>
+
+    </div>
+
+
+    <!-- MAIN CATEGORY -->
+    <div class="mb-3">
+
+        <label class="form-label">
+            Main Category
+        </label>
+
+        <select
+            name="main_category_id"
+            id="main_category_id"
+            class="form-control"
+            required
+        >
+
+            <option value="">
+                Select Main Category
+            </option>
+
+            {% for category in categories %}
+
+            <option value="{{ category.id }}">
+                {{ category.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- SUB CATEGORY -->
+    <div class="mb-3">
+
+        <label class="form-label">
+            Sub Category
+        </label>
+
+        <select
+            name="sub_category_id"
+            id="sub_category_id"
+            class="form-control"
+            required
+            disabled
+        >
+
+            <option value="">
+                Select Sub Category
+            </option>
+
+            {% for subcategory in subcategories %}
+
+            <option
+                value="{{ subcategory.id }}"
+                data-parent="{{ subcategory.parent_id }}"
+            >
+                {{ subcategory.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- FINAL CATEGORY -->
+    <div class="mb-3">
+
+        <label class="form-label">
+            Final Category
+        </label>
+
+        <select
+            name="category_id"
+            id="final_category_id"
+            class="form-control"
+            required
+            disabled
+        >
+
+            <option value="">
+                Select Final Category
+            </option>
+
+            {% for final_category in final_categories %}
+
+            <option
+                value="{{ final_category.id }}"
+                data-parent="{{ final_category.parent_id }}"
+            >
+                {{ final_category.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <!-- Product Images -->
+    <div class="mb-3">
+
+        <label class="form-label">
+            Product Images
+        </label>
+
+        <input
+            type="file"
+            name="images"
+            class="form-control"
+            accept="image/*"
+            multiple
+        >
+
+        <small class="text-muted">
+            You can select multiple images.
+        </small>
+
+    </div>
+
+
+    <!-- Stock -->
+    <div class="mb-3">
+
+        <label class="form-label">
+            Stock
+        </label>
+
+        <input
+            type="number"
+            name="stock"
+            class="form-control"
+            min="0"
+            required
+        >
+
+    </div>
+
+
+    <!-- Buttons -->
+    <button
+        type="submit"
+        class="btn btn-success"
+    >
+        Add Product
+    </button>
+
+
+    <a
+        href="{{ url_for('admin.admin_dashboard') }}"
+        class="btn btn-secondary"
+    >
+        Back to Dashboard
+    </a>
+
+</form>
+
+
+<script>
+
+const mainCategory =
+    document.getElementById("main_category_id");
+
+const subCategory =
+    document.getElementById("sub_category_id");
+
+const finalCategory =
+    document.getElementById("final_category_id");
+
+
+/*
+    Store all sub categories
+*/
+const allSubCategories =
+    Array.from(
+        subCategory.options
+    );
+
+
+/*
+    Store all final categories
+*/
+const allFinalCategories =
+    Array.from(
+        finalCategory.options
+    );
+
+
+/*
+    MAIN CATEGORY CHANGE
+*/
+mainCategory.addEventListener(
+    "change",
+    function () {
+
+        const mainId = this.value;
+
+
+        /*
+            Reset Sub Category
+        */
+        subCategory.innerHTML = "";
+
+        const subDefault =
+            document.createElement("option");
+
+        subDefault.value = "";
+
+        subDefault.textContent =
+            "Select Sub Category";
+
+        subCategory.appendChild(
+            subDefault
+        );
+
+
+        /*
+            Reset Final Category
+        */
+        finalCategory.innerHTML = "";
+
+        const finalDefault =
+            document.createElement("option");
+
+        finalDefault.value = "";
+
+        finalDefault.textContent =
+            "Select Final Category";
+
+        finalCategory.appendChild(
+            finalDefault
+        );
+
+        finalCategory.disabled = true;
+
+
+        /*
+            If no main category selected
+        */
+        if (!mainId) {
+
+            subCategory.disabled = true;
+
+            return;
+        }
+
+
+        /*
+            Show only subcategories
+            belonging to selected main category
+        */
+        allSubCategories.forEach(
+            function (option) {
+
+                if (
+                    option.value !== "" &&
+                    option.dataset.parent === mainId
+                ) {
+
+                    subCategory.appendChild(
+                        option.cloneNode(true)
+                    );
+
+                }
+
+            }
+        );
+
+
+        subCategory.disabled = false;
+
+    }
+);
+
+
+/*
+    SUB CATEGORY CHANGE
+*/
+subCategory.addEventListener(
+    "change",
+    function () {
+
+        const subId = this.value;
+
+
+        /*
+            Reset Final Category
+        */
+        finalCategory.innerHTML = "";
+
+        const finalDefault =
+            document.createElement("option");
+
+        finalDefault.value = "";
+
+        finalDefault.textContent =
+            "Select Final Category";
+
+        finalCategory.appendChild(
+            finalDefault
+        );
+
+
+        /*
+            If no subcategory selected
+        */
+        if (!subId) {
+
+            finalCategory.disabled = true;
+
+            return;
+        }
+
+
+        /*
+            Show final categories
+            belonging to selected subcategory
+        */
+        allFinalCategories.forEach(
+            function (option) {
+
+                if (
+                    option.value !== "" &&
+                    option.dataset.parent === subId
+                ) {
+
+                    finalCategory.appendChild(
+                        option.cloneNode(true)
+                    );
+
+                }
+
+            }
+        );
+
+
+        finalCategory.disabled = false;
+
+    }
+);
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Seller Profile - TechStore</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .profile-header {
+            background: #111;
+            color: white;
+            padding: 35px;
+        }
+
+        .profile-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            color: #111;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .form-control {
+            border-radius: 4px;
+            padding: 11px 13px;
+        }
+
+        .btn-dark {
+            border-radius: 4px;
+            padding: 10px 20px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #777;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .password-card {
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+            border-radius: 5px;
+            padding: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <a
+                href="{{ url_for('seller.seller_dashboard') }}"
+                class="text-decoration-none text-dark d-inline-block mb-4"
+            >
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div
+                            class="alert alert-{{ 'success' if category == 'success' else 'danger' }}"
+                        >
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+            {% if error %}
+
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+            <div class="profile-card">
+
+                <div class="profile-header">
+
+                    <div class="profile-icon">
+
+                        <i class="bi bi-person"></i>
+
+                    </div>
+
+                    <h3 class="fw-bold mb-1">
+                        Seller Profile
+                    </h3>
+
+                    <p class="mb-0 text-white-50">
+                        Manage your personal, shop and account information.
+                    </p>
+
+                </div>
+
+                <div class="p-4 p-md-5">
+
+                    <form method="POST">
+
+                        <input
+                            type="hidden"
+                            name="action"
+                            value="profile"
+                        >
+
+                        <h5 class="section-title">
+                            Personal Information
+                        </h5>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <div class="info-label">
+                                    Full Name
+                                </div>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control"
+                                    value="{{ user.name }}"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="info-label">
+                                    Contact
+                                </div>
+
+                                <input
+                                    type="text"
+                                    name="contact"
+                                    class="form-control"
+                                    value="{{ user.contact }}"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <div class="info-label">
+                                    Email Address
+                                </div>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    value="{{ user.email }}"
+                                    required
+                                >
+
+                                <div class="form-text">
+                                    You can change your email address. After changing it, you will use the new email address to log in.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="section-title">
+                            Shop Information
+                        </h5>
+
+                        <div class="row g-3">
+
+                            <div class="col-12">
+
+                                <div class="info-label">
+                                    Shop Name
+                                </div>
+
+                                <input
+                                    type="text"
+                                    name="shop_name"
+                                    class="form-control"
+                                    value="{{ seller.shop_name }}"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <div class="info-label">
+                                    Shop Description
+                                </div>
+
+                                <textarea
+                                    name="shop_description"
+                                    class="form-control"
+                                    rows="5"
+                                >{{ seller.shop_description or "" }}</textarea>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+
+                            <a
+                                href="{{ url_for('seller.seller_dashboard') }}"
+                                class="btn btn-outline-dark"
+                            >
+                                Cancel
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn btn-dark"
+                            >
+                                <i class="bi bi-check-lg"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <hr class="my-5">
+
+                    <div class="password-card">
+
+                        <h5 class="fw-bold mb-2">
+                            Change Password
+                        </h5>
+
+                        <p class="text-muted small mb-4">
+                            Change your seller account password securely.
+                        </p>
+
+                        <form method="POST">
+
+                            <input
+                                type="hidden"
+                                name="action"
+                                value="password"
+                            >
+
+                            <div class="mb-3">
+
+                                <div class="info-label">
+                                    Current Password
+                                </div>
+
+                                <input
+                                    type="password"
+                                    name="current_password"
+                                    class="form-control"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <div class="info-label">
+                                    New Password
+                                </div>
+
+                                <input
+                                    type="password"
+                                    name="new_password"
+                                    class="form-control"
+                                    minlength="6"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <div class="info-label">
+                                    Confirm New Password
+                                </div>
+
+                                <input
+                                    type="password"
+                                    name="confirm_password"
+                                    class="form-control"
+                                    minlength="6"
+                                    required
+                                >
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-dark"
+                            >
+                                <i class="bi bi-shield-lock"></i>
+                                Change Password
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
