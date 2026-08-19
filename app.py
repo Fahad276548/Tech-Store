@@ -33,6 +33,7 @@ from sqlalchemy.orm import aliased
 
 
 app = Flask(__name__, instance_path="/tmp/instance")
+os.makedirs(app.instance_path, exist_ok=True)
 
 
 app.config["SECRET_KEY"] = "my_secret_key_123"
