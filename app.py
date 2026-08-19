@@ -71,7 +71,9 @@ mail = Mail(app)
 
 
 db.init_app(app)
-
+with app.app_context():
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+    db.create_all()
 
 app.register_blueprint(auth)
 
