@@ -38,7 +38,7 @@ os.makedirs(app.instance_path, exist_ok=True)
 
 app.config["SECRET_KEY"] = "my_secret_key_123"
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:////tmp/instance/ecommerce.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
