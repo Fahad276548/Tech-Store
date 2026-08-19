@@ -32,12 +32,12 @@ import os
 from sqlalchemy.orm import aliased
 
 
-app = Flask(__name__)
+app = Flask(__name__, instance_path="/tmp/instance")
 
 
 app.config["SECRET_KEY"] = "my_secret_key_123"
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///ecommerce.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:////tmp/instance/ecommerce.db"
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
