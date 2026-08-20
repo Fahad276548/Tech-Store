@@ -562,6 +562,11 @@ class EmailOTP(db.Model):
         nullable=False
     )
 
+    city = db.Column(
+        db.String(100),
+        nullable=True
+    )
+
     contact = db.Column(
         db.String(20),
         nullable=False
