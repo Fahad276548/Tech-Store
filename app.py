@@ -32,7 +32,7 @@ import os
 from sqlalchemy.orm import aliased
 
 
-app = Flask(__name__, instance_path=os.path.abspath("instance"))
+app = Flask(__name__, instance_path="/tmp/instance")
 os.makedirs(app.instance_path, exist_ok=True)
 
 
